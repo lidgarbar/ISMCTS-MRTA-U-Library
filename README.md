@@ -249,28 +249,16 @@ The following classes implement the interfaces and represent specific system ele
           self.world = world  # Reference to the world instance
 
       def run(self, max_steps: int):
-          """Runs the simulation for a specified number of steps."""
-          for _ in range(max_steps):
-              self.step()
+          pass
 
       def step(self):
-          """Executes one step in the simulation by updating agent states."""
-          for agent in self.world.agents:
-              if agent.state_robot != "busy":
-                  available_actions = self.get_available_actions(agent.id)
-                  if available_actions:
-                      action = self.select_action(available_actions)
-                      self.world.command(agent.id, action)
-          self.world.time += 1
+        pass
 
       def get_available_actions(self, agent_id: int) -> list:
-          """Retrieves the list of available actions for a given agent."""
-          return []  # Define logic for available actions
+        pass
 
       def select_action(self, actions: list):
-          """Selects an action using a default policy (random selection)."""
-          import random
-          return random.choice(actions) if actions else None
+        pass
   ```
 
 - **Methods:**
