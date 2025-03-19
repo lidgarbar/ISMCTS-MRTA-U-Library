@@ -155,16 +155,6 @@ The following classes implement the interfaces and represent specific system ele
     - `task_states`: A dictionary where the key is the task ID and the value is the task state (e.g., 'assigned', 'waiting', etc.).
     - `robot_states`: A dictionary where the key is the agent ID and the value is the agent state (e.g., 'free', 'busy', 'exhausted').
 
-  - **Methods:**
-    - `get_time() -> float`: Returns the current time in seconds.
-    - `is_task_assigned(task_id: int) -> bool`: Returns `True` if task `task_id` is assigned.
-    - `get_task_state(task_id: int) -> dict`: Returns the actual state of task `task_id`.
-    - `is_agent_busy(agent_id: int) -> bool`: Returns `True` if agent `agent_id` is busy.
-    - `get_agent_state(agent_id: int) -> dict`: Returns the actual state of agent `agent_id`.
-    - `get_last_outcome(agent_id: int) -> any`: Returns the result of the last action executed by agent `agent_id`.
-    - `is_agent_available(agent_id: int) -> bool`: Returns `True` if agent `agent_id` is available.
-    - `command(agent_id: int, action: any)`: Commands agent `agent_id` to execute action `action`.
-
 - **`Solver`**:Implements the IS-MCTS algorithm for agent action planning.
 
 ```python
