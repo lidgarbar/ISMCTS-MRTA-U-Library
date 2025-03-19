@@ -111,7 +111,7 @@ The following classes implement the interfaces and represent specific system ele
           self.id = id
           self.location = location
           self.duration = duration
-          self.state_task = priority
+          self.state_task = None
           self.success_probability = None
           self.number_of_robots= number_of_robots
   ```
