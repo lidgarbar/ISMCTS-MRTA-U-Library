@@ -50,6 +50,7 @@ class Simulation(Simulation):
             # Actualizar el tiempo del estado
             state.time += state.time_step
 
+    #TODO: Añadir el tipo de algoritmo a ejecutar (greedy, action o ismcts)
     def run(self, problem: World, budget: float, state: State, first: bool = True) -> State:
         """
         params:
@@ -65,20 +66,20 @@ class Simulation(Simulation):
             # Crea un array de nodos raíz uno por cada robot
             root_nodes = []
             for robot in state.robots:
-                #TODO: Mirar que debe tener los nodos con vistas a ver la ejecucion
+                #TODO: Mirar que debe tener los nodos con vistas a ver la ejecucion una vez acabada (usado en el log?)
                 root_nodes.append(nx.Node(robot, state.time, state.budget,0))
             # Crea un árbol de búsqueda con los nodos raíz
             trees = nx.Tree(root_nodes)
             
         while not state.is_finished():
-            #TODO: Hacer las funciones de los arboles 
-            # Aplicamos el algoritmo de Tree Search para cada robot
+            #TODO: Hacer las funciones de los arboles ejecutar_tree_search(), calcular_recompensas(), update_tree_backups()
+            # Aplicamos el algoritmo de Tree Search para cada robot (exploracion/explotacion simulacion)
             trees = trees.ejecutar_tree_search( state, problem, budget)
             
             # Calculmaos la recompensa tras explorar el árbol
             reward = trees.calcular_recompensa(state, problem)
 
-            # Actualiza el árbol de búsqueda con los nuevos estados
+            # Actualiza el árbol de búsqueda con los nuevos valores 
             for robot in state.robots:
                 trees.update_tree_backup(robot, state.time, state.budget,reward)
             
