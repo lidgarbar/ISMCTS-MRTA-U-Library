@@ -1,6 +1,5 @@
 import numpy as np
 from typing import *
-from ..core.interfaces import *
 
 # Definimos los posibles valores de los robots y tareas
 possible_robot_states = {
@@ -43,7 +42,7 @@ class State:
     """
     Clase simple que representa el estado de la simulación en un momento dado.
     """
-    def __init__(self, id: int, robots: List[Robot], tasks: List[Task],
+    def __init__(self, id: int, robots: List[object], tasks: List[object],
                   time: float, step: int, budget: float = 0.0):
         self.id = id
         self.robots_states = robots
@@ -61,3 +60,21 @@ class State:
         robot_bool = all(state == 'finished' or state == 'exhausted' for state in self.robots.states)
 
         return budget_bool and task_bool and robot_bool
+    
+
+    def clone(self) -> 'State':
+        """
+        Clona el estado actual de la simulación.
+        """
+        cloned_robots = [robot.clone() for robot in self.robots]
+        cloned_tasks = [task.clone() for task in self.tasks]
+        cloned_stations = list(self.stations)  # Suponiendo que las estaciones son inmutables
+        cloned_state = State(
+            robots=cloned_robots,
+            tasks=cloned_tasks,
+            stations=cloned_stations,
+            budget=self.budget,
+            time=self.time,
+            time_step=self.time_step
+        )
+        return cloned_state

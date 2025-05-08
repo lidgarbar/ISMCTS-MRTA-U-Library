@@ -19,19 +19,6 @@ class Simulation(ABC):
 
 
 
-class SimulationInterface(ABC):
-    @abstractmethod
-    def simulate_world(self, world: 'WorldInterface', parameters: dict) -> 'WorldInterface':
-        """Simulate the world evolution."""
-        pass
-
-    @abstractmethod
-    def simulate_task(self, robot: 'Robot', task: 'Task', function: callable) -> bool:
-        """Simulate the execution of a task with a robot."""
-        pass
-
-
-
 class WorldInterface(ABC):
     @abstractmethod
     def get_time(self) -> float:

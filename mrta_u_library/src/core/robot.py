@@ -1,5 +1,8 @@
 import numpy as np
 from .task import Task
+from typing import List, Tuple
+from .station import Station
+
 
 
 class Robot:
@@ -14,6 +17,8 @@ class Robot:
         self.battery = battery
         self.task = None
         self.station = None  # Estación de carga asignada al robot 
+        self.actions: List[Tuple[str, object]] = []  # Acciones disponibles, ej= ("move_to_task", task), ("recharge", station), ("end", None)
+
 
     def update_robot_state(self, state: str) -> None:
         """
@@ -54,7 +59,7 @@ class Robot:
         """
         Verifica si el robot ha completado la tarea asignada.
         """
-        return self.task.state == 'completed' or 'failed' # Simplificado para este ejemplo
+        return self.task.state == 'completed' or 'failed' 
 
     def finish_task(self) -> None:
         """
@@ -97,3 +102,67 @@ class Robot:
                 return 0  # Disponible inmediatamente si no está ocupado y la batería está llena
             case _:
                 raise ValueError(f"Estado desconocido del robot: {self.state}")
+
+    def update_actions(self, tasks: List[Task], stations: List[Station]) -> None:
+            """
+            Actualiza las acciones disponibles para el robot según su estado actual.
+            """
+            self.actions.clear()
+
+            if self.state != 'exhausted':
+                if self.state == 'recharging':
+                    self.actions.append(("recharge", self.station))
+
+                elif self.state == 'busy':
+                    self.actions.append(("move_to_task", self.task))
+
+                elif self.state == 'waiting':
+                    self.actions.append(("wait", None))
+
+                elif self.state == 'available':
+                    for task in tasks:
+                        if not task.is_assigned() and not task.is_completed():
+                            self.actions.append(("move_to_task", task))
+
+                    for station in stations:
+                        if station.is_available():
+                            self.actions.append(("go_to_station", station))
+                
+                self.actions.append(("end", None))  # Acción para terminar su ejecución
+
+    
+    def execute(self, action: Tuple[str, object]):
+        """
+        Ejecuta la acción seleccionada por el robot.
+        """
+        tipo_accion, objetivo = action
+
+        if tipo_accion == "move_to_task":
+            self.task = objetivo  # objetivo es una instancia de Task
+            self.state = 'busy'
+
+        elif tipo_accion == "go_to_station":
+            self.station = objetivo  # objetivo es una instancia de Station
+            self.state = 'recharging'
+
+        elif tipo_accion == "wait":
+            self.state = 'waiting'
+
+        elif tipo_accion == "recharge":
+            if self.station:
+                self.station.recharge(self)  # Asumiendo que esta función actualiza la batería
+                if self.battery >= 100:  # umbral de batería suficiente
+                    self.state = 'available'
+                    self.station = None
+
+        elif tipo_accion == "end":
+            self.state = 'finished'
+            self.task = None
+            self.station = None
+
+        else:
+            raise ValueError(f"Acción desconocida: {tipo_accion}")
+
+                    
+                    
+                    

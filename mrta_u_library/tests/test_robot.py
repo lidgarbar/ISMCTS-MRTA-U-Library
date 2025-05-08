@@ -1,9 +1,5 @@
 import pytest
-import sys
-import os
 
-
-# Ahora ya puedes importar como si estuvieras dentro de src
 from mrta_u_library.src.core.robot import Robot
 from mrta_u_library.src.core.task import Task
 from mrta_u_library.src.core.station import Station

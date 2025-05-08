@@ -2,7 +2,7 @@
 # La función de carga puede ser una función de probabilidad o una función determinista. 
 # La clase station recibe de la interfaz y debe contener la funcion de cargar que recibe un robot
 
-from mrta_u_library.src.core.interfaces import *
+from mrta_u_library.src.core.interfaces import StationInterface
 from typing import *
 from mrta_u_library.src.core.robot import Robot
 
