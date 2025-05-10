@@ -56,11 +56,13 @@ class State:
         Verifica si el estado de la simulación ha terminado.
         """
         budget_bool= self.budget > 0
-        task_bool = all(state == 'completed' for state in self.tasks.states)
-        robot_bool = all(state == 'finished' or state == 'exhausted' for state in self.robots.states)
+        task_bool = all(task.state == 'completed' for task in self.tasks)
+        robot_bool = all(robot.state == 'finished' or robot.state == 'exhausted' for robot in self.robots)
 
         return budget_bool and task_bool and robot_bool
     
+
+
     def print(self) -> None:
         """
         Imprime el estado actual de la simulación.
@@ -80,11 +82,9 @@ class State:
         """
         cloned_robots = [robot.clone() for robot in self.robots]
         cloned_tasks = [task.clone() for task in self.tasks]
-        cloned_stations = list(self.stations)  # Suponiendo que las estaciones son inmutables
         cloned_state = State(
             robots=cloned_robots,
             tasks=cloned_tasks,
-            stations=cloned_stations,
             budget=self.budget,
             time=self.time,
             time_step=self.time_step

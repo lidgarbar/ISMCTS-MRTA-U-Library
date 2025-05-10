@@ -1,4 +1,5 @@
 import numpy as np
+import random
 from .task import Task
 from typing import List, Tuple, Any
 #from .station import Station
@@ -39,51 +40,71 @@ class Robot:
         
     def move_towards_task(self) -> None:
         """
-        Mueve el robot hacia la tarea o estación asignada.
+        Mueve el robot hacia la tarea o estación asignada y actualiza la batería.
         """
-        if not self.task or self.station: ## Si no hay tarea asignada o el robot está en la estación, no se mueve
-            return  # No hay tareas asignadas
-        goal= self.task.position if self.task else self.station.position
+        if not self.task and not self.station:
+            return  # No hay tareas ni estaciones asignadas
 
-        if goal == self.position: ## Si el robot ya está en la posición de la tarea, no se mueve
-            # Si iba a la estación, recargar batería
+        goal = self.task.position if self.task else self.station.position
+
+        if goal == self.position:
             if self.station:
                 self.state = 'recharging'
             else:
                 self.state = 'busy'
             return
-        
-        # TODO ESTO SE PUEDE MEJORAR, USANDO UNA FUNCIÓN DE MOVIMIENTO REALISTA CON LA CLASE ROBOT Y AÑADIENDO 
-        #  LA DESCARGA DE BATERÍA (aun no hecha)
+
         direction = np.array(goal) - np.array(self.position)
         distance = np.linalg.norm(direction)
 
-        # Normalizar la dirección y mover el robot hacia la tarea
         if distance > 0:
             normalized_direction = direction / distance
-            self.position = tuple(np.array(self.position) + normalized_direction * self.speed)
+            movement_vector = normalized_direction * self.speed
+            new_position = np.array(self.position) + movement_vector
+
+            # Actualiza posición
+            self.position = tuple(new_position)
+
+            # Desgaste de batería proporcional a la distancia recorrida
+            consumo_por_unidad = 0.1  # Puedes ajustar este valor
+            energia_gastada = np.linalg.norm(movement_vector) * consumo_por_unidad
+            self.battery -= energia_gastada
+
+            # Verifica si la batería se agotó
+            if self.battery <= 0:
+                self.battery = 0
+                self.state = 'exhausted'
 
     def has_completed_task(self) -> bool:
         """
         Verifica si el robot ha completado la tarea asignada.
         """
-        return self.task.state == 'completed' or 'failed' 
+        return self.task.state == 'completed' 
 
     def finish_task(self) -> None:
         """
-        Marca la tarea como completada y la elimina de tareas del robot.
+        Marca la tarea como completada o fallida, la elimina del robot y ajusta la batería según el coste.
         """
-        if self.task.state == 'completed':
-            self.state = 'available'  # Cambia el estado del robot a disponible
-            self.task.time_assigned = 0  # Reinicia el tiempo asignado a la tarea
-            # Guarda el tiempo de finalización de la tarea como el tiempo actual
-            self.task.time_completed = self.task.time_assigned  # Guarda el tiempo de finalización de la tarea
-            self.task = None
-            
-        elif  self.task.state == 'failed':
-            self.state = 'available'
-            self.task.time_assigned = 0  # Reinicia el tiempo asignado a la tarea
-            self.task = None
+        if self.task:
+            # Consumo aleatorio basado en el coste energético de la tarea
+            base_cost = self.task.difficulty # valor por defecto si no existe
+            random_factor = random.uniform(0.8, 1.2)  # variación del 80% al 120%
+            consumo = base_cost * random_factor
+
+            self.battery -= consumo
+            if self.battery < 0:
+                self.battery = 0
+
+            if self.task.state == 'completed':
+                self.state = 'available'
+                self.task.time_assigned = 0
+                self.task.time_completed = self.task.time_assigned
+                self.task = None
+
+            elif self.task.state == 'failed':
+                self.state = 'available'
+                self.task.time_assigned = 0
+                self.task = None
 
     def is_busy(self) -> bool:
         """
@@ -129,7 +150,7 @@ class Robot:
 
                 elif self.state == 'available':
                     for task in tasks:
-                        if not world.is_task_assigned(task) and not task.is_completed():
+                        if not world.is_task_assigned(task) and not task.state== 'completed':
                             self.actions.append(("move_to_task", task))
 
                     for station in stations:
