@@ -1,9 +1,6 @@
 import numpy as np
 from typing import List, Dict, Any, Callable
 from abc import ABC, abstractmethod
-from .state import State
-from .robot import Robot
-from .task import Task
 
 '''
 La idea es tener un stado que refleje y contenga todo lo importante sobre el mundo 
@@ -56,12 +53,12 @@ class WorldInterface(ABC):
         pass
 
     @abstractmethod
-    def get_all_agents(self) -> List[Robot]:
+    def get_all_agents(self) -> List[Any]:
         """Retrieves the list of all agents in the world."""
         pass
 
     @abstractmethod
-    def get_all_tasks(self) -> List[Task]:
+    def get_all_tasks(self) -> List[Any]:
         """Retrieves the list of all tasks in the world."""
         pass
 
@@ -72,17 +69,10 @@ class WorldInterface(ABC):
 
 class StationInterface(ABC):
     @abstractmethod
-    def recharge(self, robot: 'Robot') -> None:
+    def recharge(self, robot: Any) -> None:
         pass
 
 class MovementStrategy(ABC):
     @abstractmethod
-    def move(self, robot: 'Robot', destination: tuple[int, int]):
+    def move(self, robot: Any, destination: tuple[int, int]):
         pass
-
-'''
-class EnvironmentGenerator(ABC):
-    @abstractmethod
-    def generate_environment(self, robots: list['Robot'], tasks: list['Task'], num_charging_stations: int, dimension: str) -> 'Environment':
-        pass
-'''

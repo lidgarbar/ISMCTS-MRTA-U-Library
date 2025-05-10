@@ -18,3 +18,11 @@ class Task:
         self.time_assigned = 0.0  # Tiempo asignado a la tarea
         self.time_completed = 0.0  # Tiempo completado de la tarea
         self.time_deadline = time_deadline  # Tiempo en el que acaba la tarea
+
+    def print(self) -> None:
+        """
+        Imprime el estado actual de la tarea.
+        """
+        print(f"TASK ID: {self.id} | Position: {self.position} | Difficulty: {self.difficulty} | State: {self.state} | "
+            f"Assigned Robots: {[robot.id for robot in self.assigned_robots]} | "
+            f"Time Assigned: {self.time_assigned} | Time Completed: {self.time_completed}")

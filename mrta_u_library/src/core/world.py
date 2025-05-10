@@ -29,23 +29,40 @@ class World(WorldInterface):
         task_durations = np.random.randint(1, 5, size=(num_tasks,))
 
         # Creación de los robots, tareas y estaciones
-        self.robots = [Robot(id=i, position=tuple(robot_positions[i]), battery=100) for i in range(num_robots)]
-        self.tasks = [Task(id=i, position=tuple(task_positions[i]), required_time=task_durations[i],
-                           task_costs=task_costs if task_costs else 1, completion=False) for i in range(num_tasks)]
+        self.robots = [Robot(id=i, position=tuple(robot_positions[i]), speed=10, battery=100) for i in range(num_robots)]
+        self.tasks = [Task(id=i, position=tuple(task_positions[i]), time_deadline=task_durations[i],
+                           difficulty=task_costs) for i in range(num_tasks)]
         self.stations = [Station(id=i, position=tuple(station_positions[i])) for i in range(num_stations)]
 
         # Estado inicial del mundo
         self.state = State(
             id=0,
             time=0.0,
-            current_step=0,
-            task_states={task.id: 'waiting' for task in self.tasks},
-            robot_states={robot.id: 'free' for robot in self.robots}
+            step=time_step,
+            budget=100,
+            tasks=self.tasks,
+            robots=self.robots
         )
+
+    def print(self) -> None:
+        """
+        Imprime el estado actual del mundo.
+        """
+        print(f"Time: {self.state.time}")
+        print(f"Budget: {self.state.budget}")
+        print("Robots:")
+        for robot in self.robots:
+            print(f"  Robot {robot.id}: Position {robot.position}, State {robot.state}")
+        print("Tasks:")
+        for task in self.tasks:
+            print(f"  Task {task.id}: Position {task.position}, State {task.state}")
+        print("Stations:")
+        for station in self.stations:
+            print(f"  Station {station.id}: Position {station.position}")
 
     # Métodos de la interfaz
     def get_time(self) -> float:
-        return self.state.get_time()
+        return self.state.time
 
     def is_task_assigned(self, task_id: int) -> bool:
         return self.state.is_task_assigned(task_id)
@@ -71,6 +88,9 @@ class World(WorldInterface):
 
     def get_all_tasks(self) -> List[Task]:
         return self.tasks
+    
+    def get_all_stations(self) -> List[Station]:
+        return self.stations
 
     def update_world(self):
         """Simula la evolución del mundo en un paso de tiempo."""

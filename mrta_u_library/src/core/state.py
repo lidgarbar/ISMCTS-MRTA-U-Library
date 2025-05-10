@@ -45,8 +45,8 @@ class State:
     def __init__(self, id: int, robots: List[object], tasks: List[object],
                   time: float, step: int, budget: float = 0.0):
         self.id = id
-        self.robots_states = robots
-        self.task_states = tasks
+        self.robots = robots
+        self.tasks = tasks
         self.time = time
         self.step = step
         self.budget = budget
@@ -61,6 +61,18 @@ class State:
 
         return budget_bool and task_bool and robot_bool
     
+    def print(self) -> None:
+        """
+        Imprime el estado actual de la simulación.
+        """
+        print(f"STATE ID: {self.id} | Time: {self.time} | Step: {self.step} | Budget: {self.budget}")
+        print("Robots:")
+        for robot in self.robots:
+            print(f"  Robot {robot.id}: State = {robot.state}, Position = {robot.position}")
+        print("Tasks:")
+        for task in self.tasks:
+            task.print()
+            print(f"  Task {task.id}: State {task.state}, Position {task.position}")
 
     def clone(self) -> 'State':
         """

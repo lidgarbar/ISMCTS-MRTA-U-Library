@@ -23,11 +23,11 @@ class Simulation(Simulation):
                     robot.task = world.assigment_policy(robot)  # Política de asignación personalizada
 
                 # Se actualizan las acciones posibles del robot en este estado
-                robot.update_actions(state.tasks, state.stations)
+                robot.update_actions( world,state.tasks, state.stations)
 
             # Intentamos completar las tareas asignadas
             for task in state.tasks:
-                if task.is_assigned() and not task.is_completed():
+                if world.is_task_assigned(task) and not task.is_completed():
                     success = task.completition_function(task.assigned_robot, task)
                     task.update_state(success)
 
@@ -130,7 +130,7 @@ def default_policy(self, node: TreeNode, state: State, problem: World) -> float:
         # Asignamos tarea actual y actualizamos sus acciones si hace falta
         if robot.state == 'available' and robot.task is None:
             robot.task = problem.assigment_policy(robot)
-        robot.update_actions(simulated_state.tasks, simulated_state.stations)
+        robot.update_actions( problem, simulated_state.tasks,simulated_state.stations)
 
         if not robot.actions:
             processed.add(robot.id)
@@ -151,7 +151,7 @@ def default_policy(self, node: TreeNode, state: State, problem: World) -> float:
 
         # Actualizamos estado tareas
         for task in simulated_state.tasks:
-            if task.is_assigned() and not task.is_completed():
+            if problem.is_task_assigned(task) and not task.is_completed():
                 success = task.completition_function(task.assigned_robot, task)
                 task.update_state(success)
 

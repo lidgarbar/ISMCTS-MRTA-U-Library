@@ -1,7 +1,7 @@
 import numpy as np
 from .task import Task
-from typing import List, Tuple
-from .station import Station
+from typing import List, Tuple, Any
+#from .station import Station
 
 
 
@@ -19,6 +19,14 @@ class Robot:
         self.station = None  # Estación de carga asignada al robot 
         self.actions: List[Tuple[str, object]] = []  # Acciones disponibles, ej= ("move_to_task", task), ("recharge", station), ("end", None)
 
+    def print(self) -> None:
+        """
+        Imprime el estado actual del robot.
+        """
+        print(f"ROBOT ID: {self.id} | Position: {self.position} | Speed: {self.speed} | "
+            f"State: {self.state} | Battery: {self.battery} | "
+            f"Assigned Task: {self.task.id if self.task else 'None'} | "
+            f"Assigned Station: {self.station.id if self.station else 'None'}")
 
     def update_robot_state(self, state: str) -> None:
         """
@@ -103,7 +111,7 @@ class Robot:
             case _:
                 raise ValueError(f"Estado desconocido del robot: {self.state}")
 
-    def update_actions(self, tasks: List[Task], stations: List[Station]) -> None:
+    def update_actions(self, world: Any, tasks: List[Task], stations: List[Any]) -> None:
             """
             Actualiza las acciones disponibles para el robot según su estado actual.
             """
@@ -121,12 +129,11 @@ class Robot:
 
                 elif self.state == 'available':
                     for task in tasks:
-                        if not task.is_assigned() and not task.is_completed():
+                        if not world.is_task_assigned(task) and not task.is_completed():
                             self.actions.append(("move_to_task", task))
 
                     for station in stations:
-                        if station.is_available():
-                            self.actions.append(("go_to_station", station))
+                        self.actions.append(("go_to_station", station))
                 
                 self.actions.append(("end", None))  # Acción para terminar su ejecución
 

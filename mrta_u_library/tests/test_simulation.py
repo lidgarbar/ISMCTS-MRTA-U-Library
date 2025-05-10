@@ -2,27 +2,20 @@ import random
 import time
 
 # Ahora ya puedes importar como si estuvieras dentro de src
-from mrta_u_library.src.core.robot import Robot
-from mrta_u_library.src.core.task import Task
-from mrta_u_library.src.core.station import Station
-from mrta_u_library.src.environment.simulation import Simulation
+from mrta_u_library.src.core.world import World
 
-# Simulamos algunas estaciones y tareas
-stations = [
-    Station(id=1, position=(2.0, 2.0), state="available", capacity=100),
-    Station(id=2, position=(5.0, 5.0), state="available", capacity=100)
-]
 
-tasks = [
-    Task(id=1, position=(3.0, 3.0), difficulty=2.0, num_robots=1),
-    Task(id=2, position=(6.0, 6.0), difficulty=3.0, num_robots=1)
-]
+# Crear una instancia del mundo con parámetros por defecto
+world = World()
 
-# Simulamos algunos robots
-robots = [
-    Robot(id=1, position=(0.0, 0.0), speed=0.5, battery=50),
-    Robot(id=2, position=(1.0, 1.0), speed=0.5, battery=80)
-]
+tasks =  world.get_all_tasks()
+robots =  world.get_all_agents()
+stations = world.get_all_stations()
+# Puedes imprimir algunas propiedades para verificar que se ha instanciado correctamente
+print("Robots:", [robot.print() for robot in robots])
+print("Tareas:", [t.print() for t in tasks])
+print("Tiempo actual:", world.get_time())
+
 
 # Asignamos tareas a robots (si no están ocupados)
 for task in tasks:
@@ -48,7 +41,7 @@ def run_simulation(robots, stations, tasks):
         # Ejecutar lógica de cada robot
         for robot in robots:
             robot.update_robot_state('available')  # Actualiza el estado según la batería o tarea
-            robot.update_actions(tasks, stations)  # Determina las acciones disponibles
+            robot.update_actions(world,tasks, stations)  # Determina las acciones disponibles
 
             for action in robot.actions:
                 print(f"Robot {robot.id} ejecuta acción: {action[0]}")
