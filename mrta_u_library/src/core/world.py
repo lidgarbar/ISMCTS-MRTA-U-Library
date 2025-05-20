@@ -1,5 +1,5 @@
 import numpy as np
-from typing import List, Dict, Any, Callable
+from typing import List, Dict, Any, Callable, Union
 from .state import State
 from .robot import Robot
 from .task import Task
@@ -10,45 +10,64 @@ from ..core.interfaces import WorldInterface
 class World(WorldInterface):
     def __init__(self,
                  num_robots: int = 5, num_tasks: int = 10, num_stations: int = 2,
-                 grid_size: tuple = (10, 10), task_completion: Callable = 0.8,
-                 task_costs: Dict[int, float] = 1, time_step: float = 1.0,
-                 assignment_policy: Callable = None):
+                 grid_size: tuple = (10, 10), task_completion: Union[Callable[[], bool], float] = 0.8,
+                 task_costs: Union[float, Dict[int, float]] = 1.0, time_step: float = 1.0,
+                 assignment_policy: Callable = None, budget: float = 100.0) -> None:
         """
         Inicializa el mundo con las configuraciones necesarias.
         """
-        # Configuración del mundo
         self.grid_size = np.array(grid_size, dtype=int)
-        self.task_completion = task_completion
         self.time_step = time_step
         self.num_robots = num_robots
-        self.assignment_policy = assignment_policy if assignment_policy else self.default_assignment_policy
+        self.num_tasks = num_tasks
+        self.num_stations = num_stations
+        self.assignment_policy = assignment_policy or self.default_assignment_policy
+        self.budget = budget
+        # Define función de completado de tareas
+        if isinstance(task_completion, float):
+            self.task_completion_function = lambda: np.random.rand() < task_completion
+        else:
+            self.task_completion_function = task_completion
 
-        # Generación de posiciones aleatorias para robots, tareas y estaciones
+        # Costes
+        self.task_costs = task_costs if isinstance(task_costs, dict) else {i: task_costs for i in range(num_tasks)}
+
+        # Generación de posiciones aleatorias
         robot_positions = np.random.randint(0, self.grid_size, size=(num_robots, 2))
         task_positions = np.random.randint(0, self.grid_size, size=(num_tasks, 2))
         station_positions = np.random.randint(0, self.grid_size, size=(num_stations, 2))
         task_durations = np.random.randint(1, 5, size=(num_tasks,))
 
-        # Creación de los robots, tareas y estaciones
-        self.robots = [Robot(id=i, position=tuple(robot_positions[i]), speed=10, battery=100) for i in range(num_robots)]
-        self.tasks = [Task(id=i, position=tuple(task_positions[i]), time_deadline=task_durations[i],
-                           difficulty=task_costs) for i in range(num_tasks)]
-        self.stations = [Station(id=i, position=tuple(station_positions[i])) for i in range(num_stations)]
+        # Inicialización
+        self.robots = [
+            Robot(id=i, position=tuple(robot_positions[i]), speed=10, battery=100)
+            for i in range(num_robots)
+        ]
+        self.tasks = [
+            Task(
+                id=i,
+                position=tuple(task_positions[i]),
+                time_deadline=task_durations[i],
+                difficulty=self.task_costs.get(i, 1.0),
+                completion_function=self.task_completion_function
+            )
+            for i in range(num_tasks)
+        ]
+        self.stations = [
+            Station(id=i, position=tuple(station_positions[i]))
+            for i in range(num_stations)
+        ]
 
-        # Estado inicial del mundo
         self.state = State(
             id=0,
             time=0.0,
             step=time_step,
-            budget=100,
+            budget=self.budget,
             tasks=self.tasks,
             robots=self.robots
         )
 
     def print(self) -> None:
-        """
-        Imprime el estado actual del mundo.
-        """
         print(f"Time: {self.state.time}")
         print(f"Budget: {self.state.budget}")
         print("Robots:")
@@ -61,12 +80,16 @@ class World(WorldInterface):
         for station in self.stations:
             print(f"  Station {station.id}: Position {station.position}")
 
-    # Métodos de la interfaz
     def get_time(self) -> float:
         return self.state.time
 
-    def is_task_assigned(self, task_id: int) -> bool:
-        return task_id.state == 'assigned'
+    def is_task_assigned(self, t: Union[Task, int]) -> bool:
+        # si te pasan el objeto Task, uso t.state, si te pasan un id, miro state interno
+        if isinstance(t, Task):
+            return t.state == 'assigned'
+        else:
+            return self.state.task_states.get(t) == 'assigned'
+
 
     def get_task_state(self, task_id: int) -> dict:
         return self.state.get_task_state(task_id)
@@ -82,66 +105,60 @@ class World(WorldInterface):
             self.state.robot_states[agent_id] = action
 
     def get_budget(self) -> float:
-        return sum(self.task_costs.values())
+        return self.state.budget
 
     def get_all_agents(self) -> List[Robot]:
         return self.robots
 
     def get_all_tasks(self) -> List[Task]:
         return self.tasks
-    
+
     def get_all_stations(self) -> List[Station]:
         return self.stations
 
     def update_world(self):
-        """Simula la evolución del mundo en un paso de tiempo."""
         self.state.time += self.time_step
-
-        # Actualizamos los estados de las tareas
         self._update_tasks()
-
-        # Actualizamos los estados de los robots
         self._update_robots()
 
     def _update_tasks(self) -> None:
-        """
-        Actualiza el estado de las tareas (marcar tareas completadas si se asignaron).
-        """
         for task in self.tasks:
-            if self.is_task_assigned(task.id) and not task.completion:
-                #CAMBIAR PARA QUE UTILICE LO QUE SE LE PASE POR PARAMETRO
+            if self.is_task_assigned(task) and not task.completion:
                 success = task.completion_function()
                 if success:
                     self.state.task_states[task.id] = 'completed'
                     task.completion = True
+                    task.state = 'completed'
 
     def _update_robots(self) -> None:
-        """
-        Actualiza el estado de los robots (movimiento y finalización de tareas).
-        """
         for robot in self.robots:
-            if self.is_busy(robot):
+            if self.is_agent_busy(robot):
                 robot.move_towards_task()
                 if robot.has_completed_task():
                     robot.finish_task()
                     robot.state = 'free'
 
-    def default_assignment_policy(self, robot: Robot, tasks: List[Task]) -> None:
-        """Política de asignación simple que asigna tareaa a el robot si esta libre."""
+    def default_assignment_policy(self, robot: Robot, tasks: List[Task]):
         if not self.is_agent_busy(robot):
+            
             for task in tasks:
-                if not self.is_task_assigned(task):
+                if task.state == 'unassigned':
                     task.state = 'assigned'
                     robot.state = 'busy'
-
+                    robot.task = task
                     return task
+        
+        return None
+    
 
     def reset_world(self) -> None:
-        """
-        Resetea el mundo para iniciar una nueva simulación.
-        """
-        self.robots.clear()
-        self.tasks.clear()
-        self.stations.clear()
-        self.__init__(num_robots=len(self.robots), num_tasks=len(self.tasks), num_stations=len(self.stations),
-                      grid_size=self.grid_size)
+        self.__init__(
+            num_robots=self.num_robots,
+            num_tasks=self.num_tasks,
+            num_stations=self.num_stations,
+            grid_size=tuple(self.grid_size),
+            task_completion=self.task_completion_function,
+            task_costs=self.task_costs,
+            time_step=self.time_step,
+            assignment_policy=self.assignment_policy
+        )

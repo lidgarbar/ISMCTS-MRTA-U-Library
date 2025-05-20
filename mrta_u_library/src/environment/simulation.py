@@ -1,10 +1,8 @@
-#encoding: utf-8
+# encoding: utf-8
 import numpy as np
-from typing import *
 import logging
 import random
-
-
+from typing import Dict
 
 from ..core.interfaces import Simulation
 from ..core.state import State
@@ -23,141 +21,179 @@ logging.basicConfig(
     ]
 )
 
-# Clase principal de simulación. Hereda de la interfaz Simulation.
 class Simulation(Simulation):
-
-    # Función principal que ejecuta la simulación completa paso a paso
     def sim(self, state: State, world: World, first: bool = True):
-        logging.info("Iniciando simulación.")
-        while not state.is_finished():  # Continuamos mientras el estado no indique que se ha terminado
-            logging.debug(f"Presupuesto actual: {state.budget} | Tiempo: {state.time}")
-            self.run(world, state.budget, state, first)
+        logging.info("Iniciando simulacion.")
+        logging.debug(f"Estado de la simulacion: Budget: {state.budget} | Time: {state.time}")
 
-            # Asignación de tareas a robots disponibles
+        while not state.is_finished():
+            logging.debug(f"Presupuesto actual: {state.budget} | Tiempo: {state.time}")
+            
+            self.run(world, state.budget, state, first)
+            if first:
+                first = False
+
             for robot in state.robots:
                 if robot.state == 'available' and robot.task is None:
-                    robot.task = world.assignment_policy(robot, state.tasks)  # Política de asignación personalizada
+                    logging.debug(f"Robot {robot.id} disponible y sin tarea asignada.")
+                    logging.debug(f"Tree Node Robot {self.tree[robot.id].logger_print()} ")
+                    robot.task = self.tree[robot.id].action[1]
+                    robot.state = 'busy'
                     logging.debug(f"Robot {robot.id} recibe tarea {robot.task.id if robot.task else 'None'}")
 
-                # Se actualizan las acciones posibles del robot en este estado
                 robot.update_actions(world, state.tasks, world.stations)
+                executed_action = robot.actions[0] if robot.actions else None
+                robot.execute(executed_action)
+
+                # Actualiza árbol
+                current_node = self.tree[robot.id]
+
+                if executed_action is not None and executed_action not in current_node.children:
+                    new_node = TreeNode(
+                        robot_id=robot.id,
+                        parent=current_node,
+                        action=executed_action,
+                        level=current_node.level + 1
+                    )
+                    current_node.add_child(executed_action, new_node)
+                    self.tree[robot.id] = new_node
+                else:
+                    self.tree[robot.id] = current_node.children.get(executed_action, current_node)
 
 
-
-            # Simulamos el movimiento de los robots y el consumo de batería
             for robot in state.robots:
                 if robot.is_busy():
-                    robot.move_towards_task()
-                    logging.debug(f"Robot {robot.id} se mueve hacia tarea {robot.task.id if robot.task else 'None'}")
                     for task in state.tasks:
-                        if world.is_task_assigned(task) and not task.state== 'completed':
-                            success = task.completion_function( task)
-                            task.state = success
-                            robot.task = task 
-                            logging.debug(f"Tarea {task.id} actualizada. ¿Completada?: {task.state}")
-                    if robot.has_completed_task():
-                        robot.finish_task()
-                        logging.info(f"Robot {robot.id} completó la tarea {robot.task.id}")
+                        if world.is_task_assigned(task) and task.state != 'completed':
+                            success = task.completion_function()
+                            task.update_state(success)  
 
+                            if success:
+                                logging.debug(f"Robot {robot.id} completo la tarea {task.id}")
+                            else:
+                                logging.debug(f"Robot {robot.id} no pudo completar la tarea {task.id}")
+                            robot.task = task
+                        
+                    robot.finish_task()
+                    logging.debug(f"Robot {robot.id} - bateria actual: {robot.battery:.2f}")
+
+            # Al final del bucle
+            state.time   += world.time_step
+            state.budget -= world.time_step
+            state.id += 1
+            logging.info(f"Estado actualizado:{state.log_print()}")
+            
             
 
-            # Avanza el tiempo de simulación
-            state.time += world.time_step
 
-    # Ejecuta una iteración del algoritmo de búsqueda basado en árboles
     def run(self, problem: World, budget: float, state: State, first: bool = True) -> State:
+        logging.info("Ejecutando arbol de busqueda para cada robot.")
         if first:
-            # Inicialización de estructuras de árbol de búsqueda por robot
             self.tree: Dict[int, TreeNode] = {}
             self.root_nodes = {}
-            logging.info("Inicializando árboles de búsqueda para cada robot.")
+            logging.debug("Inicializando arboles de busqueda para cada robot.")
 
             for robot in state.robots:
                 root = TreeNode(robot_id=robot.id, parent=None, action=None, level=0)
                 self.tree[robot.id] = root
                 self.root_nodes[robot.id] = root
 
-        # Ejecutamos la búsqueda con los árboles actuales
         self.ejecutar_tree_search(state, self.tree, problem, budget)
-
-        # Calculamos la recompensa (placeholder por ahora)
-        reward = self.calcular_recompensa(state, self.tree, problem)
-
-        # Actualizamos valores de los nodos en el árbol usando la recompensa obtenida
+        reward = self.calcular_recompensa(state)
         for robot in state.robots:
-            self.update_tree_backup(robot, self.tree, reward)
+            self.update_tree_backup(robot, reward)
+        
+        for robot in state.robots: 
+            self.tree[robot.id].action = self.tree[robot.id].get_best_action()
+       
 
-    # Ejecuta la búsqueda secuencial sobre los árboles de decisión de cada robot
     def ejecutar_tree_search(self, state: State, tree: Dict[int, TreeNode], problem: World, budget: float):
-        explorados = []  # Lista de robots ya explorados en este ciclo
+        logging.info("Ejecutando busqueda en arbol.")
+        explorados = []
 
         while not state.is_finished() and len(explorados) < problem.num_robots:
-            robots = [robot for robot in state.robots if robot.id not in explorados]
+            robots = [r for r in state.robots if r.id not in explorados]
             robot = min(robots, key=lambda r: r.next_time_available())
+
+            current_node = tree[robot.id]
+            logging.debug(f"Explorando arbol del robot {robot.id} en nivel {current_node.level}")
+            
             explorados.append(robot.id)
-
-            current_node = self.tree[robot.id]
-            logging.debug(f"Explorando árbol del robot {robot.id} en nivel {current_node.level}")
-
+            logging.debug(f"Nodo actual: {current_node.logger_print()}")
             if current_node.is_leaf():
+                robot.update_actions(problem, state.tasks, problem.stations)
+                logging.debug(f"Robot {robot.id} estado {robot.state} con tareas {[task.state for task in state.tasks]} action: {robot.actions}")
                 if robot.actions:
-                    best_action = max(
-                        robot.actions,
-                        key=lambda a: 0 if a not in current_node.children
-                        else current_node.children[a].value / current_node.children[a].visits
-                    )
+                    #Selecciona la mejor accion en base al Upper Confidence Bound (UCB)
+                    best_action = current_node.best_child(robot.actions)
+
+                    if best_action is None:
+                        logging.debug(f"Robot {robot.id} sin acciones disponibles. Se marca como procesado.")
+                        explorados.append(robot.id)
+                        continue
+                    logging.debug(f"Mejor accion para el robot {robot.id}: {best_action}")
                     new_node = TreeNode(robot_id=robot.id, parent=current_node, action=best_action, level=current_node.level + 1)
                     current_node.add_child(best_action, new_node)
-                    logging.debug(f"Expandido nodo hoja del robot {robot.id} con acción {best_action}")
-            else:
-                selected = current_node.best_child()
-                if selected:
-                    logging.debug(f"Ejecutando política por defecto desde nodo nivel {selected.level}")
-                    self.default_policy(selected, state, problem)
+                    logging.debug(f"Expandido nodo hoja del robot {robot.id} con accion {best_action[0], best_action[1].id}")
+            else:   
+                selected = current_node.best_child(robot.actions)
+                logging.debug(f"Ejecutando politica por defecto desde nodo nivel {current_node.level+1}")
+                self.default_policy(selected, state, problem)
+                
+    def calcular_recompensa(self, state: State) -> float:
+        completed_tasks = sum(1 for t in state.tasks if t.state == 'completed')
+        return completed_tasks / len(state.tasks) if state.tasks else 0.0
 
-    def calcular_recompensa(self, state: State, tree: Dict[int, TreeNode], problem: World) -> float:
-        return 1.0  # TODO: implementar una función de recompensa más realista
-
-    def update_tree_backup(self, robot: Robot, tree: Dict[int, TreeNode], reward: float):
-        node = tree[robot.id]
-        path = node.path_from_root()
-        for n in path:
+    def update_tree_backup(self, robot: Robot, reward: float):
+        node = self.tree[robot.id]
+        for n in node.path_from_root():
             n.update(reward)
-        logging.debug(f"Actualizado árbol del robot {robot.id} con recompensa {reward}")
+        logging.info(f"Actualizado arbol del robot {robot.id} con recompensa {reward}")
 
     def default_policy(self, node: TreeNode, state: State, problem: World) -> float:
         simulated_state = state.clone()
         processed = set()
-
-        while not simulated_state.is_finished() and len(processed) < len(simulated_state.robots):
+        logging.info(f"Ejecutando default_policy desde el nodo {node}")
+        logging.debug(f"Estado simulado inicial: {simulated_state.log_print()}")
+        while (not simulated_state.is_finished()) and len(processed) < len(simulated_state.robots):
             robots = [r for r in simulated_state.robots if r.id not in processed]
             if not robots:
                 break
             robot = min(robots, key=lambda r: r.next_time_available())
+            logging.debug(f"[Simulacion] Robot {robot.id} en tiempo {simulated_state.time}, estado: {robot.state}, bateria: {robot.battery:.2f}")
 
             if robot.state == 'available' and robot.task is None:
-                robot.task = problem.assigment_policy(robot)
-            robot.update_actions(problem, simulated_state.tasks, simulated_state.stations)
+                robot.task = problem.assignment_policy(robot, simulated_state.tasks)
+                logging.debug(f"[Simulacion] Robot {robot.id} asignado a tarea {robot.task.id if robot.task else 'None'}")
+
+            #logging.debug(f"[Simulacion] Robot {robot.id} actualiza acciones estando {robot.state}. Estado tareas: {[task.state for task in simulated_state.tasks]}")
+            robot.update_actions(problem, simulated_state.tasks, problem.stations)
+            logging.debug(f"[Simulacion] Acciones posibles del robot {robot.id}: {len(robot.actions)}")
 
             if not robot.actions:
+                logging.debug(f"[Simulacion] Robot {robot.id} sin acciones disponibles. Se marca como procesado.")
                 processed.add(robot.id)
                 continue
 
-            action = random.choice(robot.actions)
-            robot.execute(action)
-
-            for r in simulated_state.robots:
-                if r.is_busy():
-                    r.move_towards_task()
-                    if r.has_completed_task():
-                        r.finish_task()
-                    r.update_battery()
+            action = robot.actions[0]
+            if action is not None:
+                logging.debug(f"[Simulacion] Robot {robot.id} ejecuta accion: {action[0], action[1].id}")
+                robot.execute(action)
+            else:
+                logging.debug(f"[Simulacion] Robot {robot.id} no tiene acciones disponibles. Se marca como procesado.")
+                processed.add(robot.id)
+                continue
 
             for task in simulated_state.tasks:
-                if problem.is_task_assigned(task) and not task.is_completed():
-                    success = task.completition_function(task.assigned_robot, task)
+                if problem.is_task_assigned(task) and not task.state == 'completed':
+                    success = task.completion_function()
                     task.update_state(success)
+                    logging.debug(f"[Simulacion] Tarea {task.id} evaluada. Completada?: {task.state}")
+                    robot.finish_task()
 
-            simulated_state.time += simulated_state.time_step
+            simulated_state.time += simulated_state.step
+            logging.debug(f"[Simulacion] Avanzando tiempo simulado a {simulated_state.time}")
 
-        return self.calcular_recompensa(simulated_state, self.tree, problem)
+        reward = self.calcular_recompensa(simulated_state)
+        logging.debug(f"[Simulacion] Recompensa calculada para default_policy: {reward}")
+        return reward

@@ -1,5 +1,6 @@
 import numpy as np
-from typing import Dict, Any, List, Optional
+from typing import *
+import random 
 
 class TreeNode:
     def __init__(self, robot_id: int, parent: Optional['TreeNode'] = None, action: Optional[Any] = None, level: int = 0):
@@ -17,19 +18,27 @@ class TreeNode:
     def add_child(self, action: Any, child_node: 'TreeNode'):
         self.children[action] = child_node
 
-    def best_child(self, exploration_param: float = 1.41) -> Optional['TreeNode']:
-        """
-        Selecciona el mejor hijo según UCB1 (Upper Confidence Bound).
-        """
-        if not self.children:
-            return None
+    def best_child(self, available_actions: List[Tuple[str, object]], exploration_param: float = 1.41) -> Tuple[str, object]:
+        '''        
+        Devuelve la mejor acción basada en UCB1. Si hay acciones no exploradas, expande una.
+        '''
+        # Encuentra acciones no exploradas
+        unexplored = [action for action in available_actions if action not in self.children]
 
+        if unexplored:
+            # Devuelve una acción no explorada (puedes cambiar por una heurística si prefieres)
+            return random.choice(unexplored)
+
+        # Si todas las acciones ya fueron exploradas, aplica UCB1 para seleccionar la mejor
         def ucb_score(child: TreeNode) -> float:
             if child.visits == 0:
                 return float('inf')
-            return (child.value / child.visits) + exploration_param * ( (2 * np.log(self.visits)) / child.visits )**0.5
+            return (child.value / child.visits) + exploration_param * ((2 * np.log(self.visits)) / child.visits) ** 0.5
 
-        return max(self.children.values(), key=ucb_score)
+        # Aplica UCB1 sobre los hijos existentes
+        best = max(self.children.items(), key=lambda item: ucb_score(item[1]))[0]  # item = (action, child)
+        return best
+
 
     def update(self, reward: float):
         """
@@ -48,3 +57,17 @@ class TreeNode:
             path.append(node)
             node = node.parent
         return list(reversed(path))
+
+    def logger_print(self) -> str:
+        """
+        Devuelve una representación en cadena del nodo para el registro.
+        """
+        return f"TreeNode(robot_id={self.robot_id}, action={self.action}, visits={self.visits}, value={self.value} children={len(self.children)})"
+
+    def get_best_action(self):
+        if not self.children:
+            return None
+        return max(
+            self.children.items(),
+            key=lambda item: item[1].value / item[1].visits if item[1].visits > 0 else float('-inf')
+        )[0]

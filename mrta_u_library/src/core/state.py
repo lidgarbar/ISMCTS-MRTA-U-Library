@@ -1,17 +1,17 @@
 import numpy as np
-from typing import *
+from typing import List, Dict
 
-# Definimos los posibles valores de los robots y tareas
-possible_robot_states = {
+# Definimos los posibles valores de los estados de robots y tareas
+ROBOT_STATES = {
     'available': 0,
     'busy': 1,
     'exhausted': 2,
     'waiting': 4,
-    'finisihed': 5,
+    'finished': 5,
     'recharging': 6
 }
 
-pssible_task_states = {
+TASK_STATES = {
     'uncompleted': 0,
     'assigned': 1,
     'completed': 2,
@@ -19,50 +19,46 @@ pssible_task_states = {
     'failed': 4
 }
 
-'''
-Ejemplo de un estado de la simulación:
-{
-    'robots_states': {
-        robot_1: 'available',
-        robot_2: 'busy',
-        robot_3: 'exhausted'
-    },
-    'task_states': {
-        task_1: 'uncompleted',
-        task_2: 'assigned',
-        task_3: 'completed'
-    },
-    'time': 10.0,
-    'step': 5,
-    'budget': 100.0
-}
-'''
-
 class State:
     """
-    Clase simple que representa el estado de la simulación en un momento dado.
+    Representa el estado de la simulación en un momento dado.
     """
-    def __init__(self, id: int, robots: List[object], tasks: List[object],
-                  time: float, step: int, budget: float = 0.0):
-        self.id = id
-        self.robots = robots
-        self.tasks = tasks
-        self.time = time
-        self.step = step
-        self.budget = budget
+
+    def __init__(
+        self,
+        id: int,
+        robots: List[object],
+        tasks: List[object],
+        time: float,
+        step: int,
+        budget: float = 100.0
+    ):
+        self.id: int = id
+        self.robots: List[object] = robots
+        self.tasks: List[object] = tasks
+        self.time: float = time
+        self.step: int = step
+        self.budget: float = budget
 
     def is_finished(self) -> bool:
         """
-        Verifica si el estado de la simulación ha terminado.
+        Verifica si la simulación ha finalizado, ya sea por presupuesto,
+        porque todas las tareas han sido completadas o todos los robots han finalizado o se han agotado.
         """
-        budget_bool= self.budget > 0
-        task_bool = all(task.state == 'completed' for task in self.tasks)
-        robot_bool = all(robot.state == 'finished' or robot.state == 'exhausted' for robot in self.robots)
+        out_of_budget = self.budget <= 0
+        all_tasks_completed = all(task.state == 'completed' for task in self.tasks)
+        all_robots_done = all(robot.state in ['finished', 'exhausted'] for robot in self.robots)
+        print(f"Budget: {self.budget} | Tasks Completed: {all_tasks_completed} | Robots Done: {all_robots_done}")
+        return out_of_budget or all_tasks_completed or all_robots_done
 
-        return budget_bool and task_bool and robot_bool
-    
-
-
+    def log_print(self) -> None:
+        """
+        Imprime un resumen legible del estado actual de la simulación.
+        """
+        robots=[(f"  Robot {robot.id}: State = {robot.state}, Position = {robot.position}") for robot in self.robots]
+        tasks = [(f"  Task {task.id}: State = {task.state}, Position = {task.position}") for task in self.tasks]
+        return (f"STATE ID: {self.id} | Time: {self.time} | Step: {self.step} | Budget: {self.budget} \n Robots: {robots} \n Tasks: {tasks}")
+        
     def print(self) -> None:
         """
         Imprime el estado actual de la simulación.
@@ -70,23 +66,23 @@ class State:
         print(f"STATE ID: {self.id} | Time: {self.time} | Step: {self.step} | Budget: {self.budget}")
         print("Robots:")
         for robot in self.robots:
-            print(f"  Robot {robot.id}: State = {robot.state}, Position = {robot.position}")
+            robot.print()
         print("Tasks:")
         for task in self.tasks:
             task.print()
-            print(f"  Task {task.id}: State {task.state}, Position {task.position}")
 
     def clone(self) -> 'State':
         """
-        Clona el estado actual de la simulación.
+        Retorna una copia profunda del estado actual.
         """
         cloned_robots = [robot.clone() for robot in self.robots]
         cloned_tasks = [task.clone() for task in self.tasks]
-        cloned_state = State(
+
+        return State(
+            id=self.id,
             robots=cloned_robots,
             tasks=cloned_tasks,
-            budget=self.budget,
             time=self.time,
-            time_step=self.time_step
+            step=self.step,
+            budget=self.budget
         )
-        return cloned_state

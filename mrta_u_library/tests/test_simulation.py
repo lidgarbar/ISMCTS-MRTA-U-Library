@@ -1,22 +1,28 @@
 import time
 import logging
 import sys
-
 from mrta_u_library.src.core.world import World
 from mrta_u_library.src.environment.simulation import Simulation
 from mrta_u_library.src.core.state import State
 
-# Logging
+# Configuración de logging centralizada
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
 if logger.hasHandlers():
     logger.handlers.clear()
 
+# Mostrar en consola
 console_handler = logging.StreamHandler(sys.stdout)
 console_handler.setLevel(logging.DEBUG)
 console_handler.setFormatter(logging.Formatter('%(asctime)s [%(levelname)s] %(message)s'))
 logger.addHandler(console_handler)
+
+# Guardar en archivo
+file_handler = logging.FileHandler("simulation.log", mode='w')
+file_handler.setLevel(logging.DEBUG)
+file_handler.setFormatter(logging.Formatter('%(asctime)s [%(levelname)s] %(message)s'))
+logger.addHandler(file_handler)
 
 # Crear el mundo y obtener sus elementos
 world = World()
@@ -29,7 +35,9 @@ stations = world.get_all_stations()
 print("Tiempo actual:", world.get_time())
 
 # Crear estado inicial
-state = State(id= 0, time=100, step=1,robots=robots, tasks=tasks)
+state = State(id=0, time=0, step=1, robots=robots, tasks=tasks)
+
 # Ejecutar la simulación IS-MCTS
-sim = Simulation()
-sim.sim(state, world, first=True)
+def test_sim():
+    sim = Simulation()
+    sim.sim(state, world, first=True)

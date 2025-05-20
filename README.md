@@ -15,7 +15,7 @@
 
 - Intentar generar un log (con el algoritmo usado) con el histórico despues de que el solver acabe, lo usaremos posteriormente para sacar las métricas y generar una visualización.
 - Definir como se realizan las métricas y estadísticas despues de ejecutar.
-- Realizar las simulación haciendo uso del log y el histórico.
+- Realizar las simulacion haciendo uso del log y el histórico.
 - Realizar el generador de escenarios.
 
 ## Ideas
