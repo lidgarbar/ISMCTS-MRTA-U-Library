@@ -36,7 +36,7 @@ class World(WorldInterface):
         robot_positions = np.random.randint(0, self.grid_size, size=(num_robots, 2))
         task_positions = np.random.randint(0, self.grid_size, size=(num_tasks, 2))
         station_positions = np.random.randint(0, self.grid_size, size=(num_stations, 2))
-        task_durations = np.random.randint(1, 5, size=(num_tasks,))
+        task_durations = np.random.randint(1, 100, size=(num_tasks,))
 
         # Inicialización
         self.robots = [

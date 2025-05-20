@@ -50,7 +50,7 @@ class Simulation(Simulation):
                 robot.update_actions(world, state.tasks, world.stations) # Actualizamos sus nuevas acciones disponibles
             
                 if selected_action != None:         # Si la accion no era None
-                    robot.execute(selected_action)  # La ejecuta
+                    robot.execute(state,selected_action)  # La ejecuta
                     if robot.is_busy():             # Si esta ocupado
                         task = robot.task           # Decimos que la tarea es la del robot
                         
@@ -62,7 +62,7 @@ class Simulation(Simulation):
                         else:
                             logging.debug(f"Robot {robot.id} no pudo completar la tarea {task.id}")
 
-                        robot.finish_task()         # Le decimos al robot que finalice la taea
+                        robot.finish_task(state)         # Le decimos al robot que finalice la taea
                         logging.debug(f"Robot {robot.id} - bateria actual: {robot.battery:.2f}")
                 
                 # Actualiza árbol
@@ -79,14 +79,17 @@ class Simulation(Simulation):
                 else:   # Si ya estaba en el arbol
                     self.tree[robot.id] = current_node.children.get(selected_action, current_node)  # Actualizamos el arbol con ese nodo 
 
-            
+            for task in state.tasks:    # Por cada tarea
+                if task.time_deadline < state.time and task.state!='completed' and task.state!='expired': # Si el tiempo para completarlo es menor al del mundo y no se completo o no expiro ya
+                    logging.debug(f"La tarea {task.id} con deadline {task.time_deadline} caduco en el momento {state.time}")
+                    task.state='expired'# La marcamos como caducada
 
             # Avanzar el estado
             state.time += world.time_step
             state.budget -= world.time_step
             state.id += 1
             logging.info(f"Estado actualizado:{state.log_print()}")
-
+        logging.info(f"Causa de finalizacion {state.finalizado()}")
 
 
     def run(self, problem: World, budget: float, state: State, first: bool = True) -> State:
@@ -206,20 +209,21 @@ class Simulation(Simulation):
             action = robot.actions[0]   # Si tiene acciones cogemos la primera 
             if action is not None and robot.battery >0: # Si no es None y tiene bateria
                 logging.debug(f"[Simulacion] Robot {robot.id} ejecuta accion: {action[0], action[1].id}")
-                robot.execute(action)   # La ejecutamos
+                robot.execute(simulated_state,action)   # La ejecutamos
             else:                       # Si no tiene acciones o no le queda bateria
                 logging.debug(f"[Simulacion] Robot {robot.id} no tiene acciones disponibles o esta exausto. Se marca como procesado.")
                 processed.add(robot.id) # Lo marcamos como procesado
-                continue                # COntinuamos con el siguiente robot
+                continue                # Continuamos con el siguiente robot
 
             for task in simulated_state.tasks:  # Para cada tarea del estado
                 if problem.is_task_assigned(task) and not task.state == 'completed':    # Si esta asignada y no completada
                     success = task.completion_function()    # Vemos si se completo
                     task.update_state(success)              # Actualizamos su estado
                     logging.debug(f"[Simulacion] Tarea {task.id} evaluada. Completada?: {task.state}")
-                    robot.finish_task()                     # Le decimos al robot que termine su ejecucion
+                    robot.finish_task(simulated_state)                     # Le decimos al robot que termine su ejecucion
 
             simulated_state.time += simulated_state.step    # Avanzamos en uno el tiempo de la simulacion
+            simulated_state.budget -= simulated_state.step  # Decrementamos el budget
             logging.debug(f"[Simulacion] Avanzando tiempo simulado a {simulated_state.time}")
 
         reward = self.calcular_recompensa(simulated_state)  # Calculamos la recompensa

@@ -14,6 +14,7 @@ class Robot:
         self.task = None
         self.station = None
         self.position: Tuple[int, int] = position
+        self.next_available=0
         self.actions: List[Tuple[str, object]] = []
 
     def print(self) -> None:
@@ -30,7 +31,7 @@ class Robot:
         Actualiza el estado del robot.
         """
         if self.task and self.has_completed_task():
-            self.finish_task()
+            self.finish_task(state)
         elif self.battery <= 0:
             self.state = 'exhausted'
 
@@ -40,7 +41,7 @@ class Robot:
         """
         return self.task.state == 'completed' or 'failed'
 
-    def finish_task(self) -> None:
+    def finish_task(self,state) -> None:
         """
         Marca la tarea como completada o fallida, la elimina del robot y ajusta la batería según el coste.
         """
@@ -48,14 +49,21 @@ class Robot:
             base_cost = self.task.difficulty
             random_factor = random.uniform(2.5, 6)
             consumo = base_cost * random_factor 
-
+            self.available= state.time+consumo
             self.battery -= consumo
             if self.battery < 0:
                 self.battery = 0
                 self.state='exhausted'
 
-            self.task = None
-            self.state = 'available'
+            self.state = 'executing'
+
+    def update_availability(self, state):
+        if self.available<= state.time:
+            self.state='available'
+            self.available=0
+            self.task=None
+
+
 
 
     def is_busy(self) -> bool:
@@ -73,10 +81,12 @@ class Robot:
                 return 0
         elif self.state == 'available':
             return 0
+        elif self.state== 'executing':
+            return self.available
         else:
             raise ValueError(f"Estado desconocido del robot: {self.state}")
 
-    def update_actions(self, world: Any, tasks: List[Task], stations: List[Any]) -> None:
+    def update_actions(self,  world: Any, tasks: List[Task], stations: List[Any]) -> None:
         self.actions.clear()
         
         if self.state != 'exhausted':
@@ -98,17 +108,20 @@ class Robot:
                     for station in stations:
                         if station.state == 'available':
                             self.actions.append(("recharge_at", station))
-                
+            if self.state == 'executing':
+                self.actions.append(("execute",self.task))
             else:
                 self.actions.append(("end", self))
 
-    def execute(self, action: Tuple[str,object]):
+    def execute(self, state, action: Tuple[str,object]):
         tipo_accion, objetivo = action
         if tipo_accion == "take_task":
             self.task  = objetivo
             objetivo.state  = 'assigned'
             self.state = 'busy'
-
+        elif tipo_accion == "execute":
+            self.update_availability(state)
+            
         elif tipo_accion == "recharge_at":
             self.station = objetivo
             self.state = 'recharging'
@@ -123,7 +136,7 @@ class Robot:
         elif tipo_accion == "complete_task":
             if self.task:
                 self.task.state = 'completed'
-                self.finish_task()
+                self.finish_task(state)
 
         elif tipo_accion == "wait":
             self.state = 'waiting'
