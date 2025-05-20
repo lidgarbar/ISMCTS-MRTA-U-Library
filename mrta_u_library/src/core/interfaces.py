@@ -28,28 +28,8 @@ class WorldInterface(ABC):
         pass
 
     @abstractmethod
-    def get_task_state(self, task_id: int) -> dict:
-        """Retrieves the task's state."""
-        pass
-
-    @abstractmethod
     def is_agent_busy(self, agent_id: int) -> bool:
         """Checks if an agent is busy."""
-        pass
-
-    @abstractmethod
-    def get_agent_state(self, agent_id: int) -> dict:
-        """Retrieves the agent's state."""
-        pass
-
-    @abstractmethod
-    def command(self, agent_id: int, action: Any):
-        """Executes an action for an agent."""
-        pass
-
-    @abstractmethod
-    def get_budget(self) -> float:
-        """Returns the current budget of the world."""
         pass
 
     @abstractmethod
@@ -60,11 +40,6 @@ class WorldInterface(ABC):
     @abstractmethod
     def get_all_tasks(self) -> List[Any]:
         """Retrieves the list of all tasks in the world."""
-        pass
-
-    @abstractmethod
-    def update_world(self):
-        """Simulates the world's evolution over a time step."""
         pass
 
 class StationInterface(ABC):

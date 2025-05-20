@@ -90,22 +90,8 @@ class World(WorldInterface):
         else:
             return self.state.task_states.get(t) == 'assigned'
 
-
-    def get_task_state(self, task_id: int) -> dict:
-        return self.state.get_task_state(task_id)
-
     def is_agent_busy(self, agent: Robot) -> bool:
         return agent.state == 'busy'
-
-    def get_agent_state(self, agent_id: int) -> dict:
-        return self.state.get_agent_state(agent_id)
-
-    def command(self, agent_id: int, action: Any):
-        if agent_id in self.state.robot_states:
-            self.state.robot_states[agent_id] = action
-
-    def get_budget(self) -> float:
-        return self.state.budget
 
     def get_all_agents(self) -> List[Robot]:
         return self.robots
@@ -115,28 +101,6 @@ class World(WorldInterface):
 
     def get_all_stations(self) -> List[Station]:
         return self.stations
-
-    def update_world(self):
-        self.state.time += self.time_step
-        self._update_tasks()
-        self._update_robots()
-
-    def _update_tasks(self) -> None:
-        for task in self.tasks:
-            if self.is_task_assigned(task) and not task.completion:
-                success = task.completion_function()
-                if success:
-                    self.state.task_states[task.id] = 'completed'
-                    task.completion = True
-                    task.state = 'completed'
-
-    def _update_robots(self) -> None:
-        for robot in self.robots:
-            if self.is_agent_busy(robot):
-                robot.move_towards_task()
-                if robot.has_completed_task():
-                    robot.finish_task()
-                    robot.state = 'free'
 
     def default_assignment_policy(self, robot: Robot, tasks: List[Task]):
         if not self.is_agent_busy(robot):
@@ -148,17 +112,4 @@ class World(WorldInterface):
                     robot.task = task
                     return task
         
-        return None
-    
-
-    def reset_world(self) -> None:
-        self.__init__(
-            num_robots=self.num_robots,
-            num_tasks=self.num_tasks,
-            num_stations=self.num_stations,
-            grid_size=tuple(self.grid_size),
-            task_completion=self.task_completion_function,
-            task_costs=self.task_costs,
-            time_step=self.time_step,
-            assignment_policy=self.assignment_policy
-        )
+        return None    

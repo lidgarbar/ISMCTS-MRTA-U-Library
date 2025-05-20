@@ -34,7 +34,7 @@ class Station(StationInterface):
         :param robot: Robot a recargar.
         :return: True si la recarga fue exitosa, False de lo contrario.
         """
-        if self.state == 'recharging' & robot.battery < self.capacity & robot.position == self.position: 
+        if robot.state == 'recharging' and robot.battery < self.capacity: 
             robot.battery = self.recharge_function(robot.battery)
             return True
         return False

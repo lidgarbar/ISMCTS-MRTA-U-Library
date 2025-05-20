@@ -41,3 +41,13 @@ state = State(id=0, time=0, step=1, robots=robots, tasks=tasks)
 def test_sim():
     sim = Simulation()
     sim.sim(state, world, first=True)
+
+world_complicado=  World(num_robots=5, num_tasks=30,num_stations=2,grid_size=10,task_costs=3)
+
+tasks_complicado = world_complicado.get_all_tasks()
+robots_complicado = world_complicado.get_all_agents()
+state_complicado = State(id=0, time=0, step=1, robots=robots_complicado, tasks=tasks_complicado)
+
+def test_complicado():
+    sim_complicado = Simulation()
+    sim_complicado.sim(state_complicado,world_complicado,first=True)

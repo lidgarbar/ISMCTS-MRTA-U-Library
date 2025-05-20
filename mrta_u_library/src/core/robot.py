@@ -52,6 +52,7 @@ class Robot:
             self.battery -= consumo
             if self.battery < 0:
                 self.battery = 0
+                self.state='exhausted'
 
             self.task = None
             self.state = 'available'
@@ -99,7 +100,7 @@ class Robot:
                             self.actions.append(("recharge_at", station))
                 
             else:
-                self.actions.append(("end", None))
+                self.actions.append(("end", self))
 
     def execute(self, action: Tuple[str,object]):
         tipo_accion, objetivo = action

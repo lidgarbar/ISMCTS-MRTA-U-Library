@@ -31,7 +31,7 @@ class State:
         out_of_budget = self.budget <= 0
         all_tasks_completed = all(task.state == 'completed' for task in self.tasks)
         all_robots_done = all(robot.state in ['finished', 'exhausted'] for robot in self.robots)
-        print(f"Budget: {self.budget} | Tasks Completed: {all_tasks_completed} | Robots Done: {all_robots_done}")
+        #print(f"Budget: {self.budget} | Tasks Completed: {all_tasks_completed} | Robots Done: {all_robots_done}")
         return out_of_budget or all_tasks_completed or all_robots_done
 
     def log_print(self) -> None:
