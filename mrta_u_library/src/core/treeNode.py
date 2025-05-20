@@ -26,7 +26,7 @@ class TreeNode:
         unexplored = [action for action in available_actions if action not in self.children]
 
         if unexplored:
-            # Devuelve una acción no explorada (puedes cambiar por una heurística si prefieres)
+            # Devuelve una acción no explorada 
             return random.choice(unexplored)
 
         # Si todas las acciones ya fueron exploradas, aplica UCB1 para seleccionar la mejor

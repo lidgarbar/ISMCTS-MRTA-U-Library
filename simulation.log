@@ -1,156 +1,791 @@
-2025-05-20 11:12:22,496 [INFO] Iniciando simulacion.
-2025-05-20 11:12:22,498 [DEBUG] Estado de la simulacion: Budget: 100.0 | Time: 0
-2025-05-20 11:12:22,498 [DEBUG] Presupuesto actual: 100.0 | Tiempo: 0
-2025-05-20 11:12:22,499 [INFO] Ejecutando arbol de busqueda para cada robot.
-2025-05-20 11:12:22,500 [DEBUG] Inicializando arboles de busqueda para cada robot.
-2025-05-20 11:12:22,501 [INFO] Ejecutando busqueda en arbol.
-2025-05-20 11:12:22,502 [DEBUG] Explorando arbol del robot 0 en nivel 0
-2025-05-20 11:12:22,503 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=None, visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,503 [DEBUG] Robot 0 estado available con tareas ['unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)]
-2025-05-20 11:12:22,504 [DEBUG] Mejor accion para el robot 0: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>)
-2025-05-20 11:12:22,505 [DEBUG] Expandido nodo hoja del robot 0 con accion ('take_task', 2)
-2025-05-20 11:12:22,506 [DEBUG] Explorando arbol del robot 1 en nivel 0
-2025-05-20 11:12:22,506 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=None, visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,508 [DEBUG] Robot 1 estado available con tareas ['unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)]
-2025-05-20 11:12:22,509 [DEBUG] Mejor accion para el robot 1: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>)
-2025-05-20 11:12:22,510 [DEBUG] Expandido nodo hoja del robot 1 con accion ('take_task', 4)
-2025-05-20 11:12:22,511 [DEBUG] Explorando arbol del robot 2 en nivel 0
-2025-05-20 11:12:22,511 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=None, visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,512 [DEBUG] Robot 2 estado available con tareas ['unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)]
-2025-05-20 11:12:22,514 [DEBUG] Mejor accion para el robot 2: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>)
-2025-05-20 11:12:22,515 [DEBUG] Expandido nodo hoja del robot 2 con accion ('take_task', 0)
-2025-05-20 11:12:22,516 [DEBUG] Explorando arbol del robot 3 en nivel 0
-2025-05-20 11:12:22,517 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=None, visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,517 [DEBUG] Robot 3 estado available con tareas ['unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)]
-2025-05-20 11:12:22,519 [DEBUG] Mejor accion para el robot 3: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>)
-2025-05-20 11:12:22,520 [DEBUG] Expandido nodo hoja del robot 3 con accion ('take_task', 5)
-2025-05-20 11:12:22,521 [DEBUG] Explorando arbol del robot 4 en nivel 0
-2025-05-20 11:12:22,521 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=None, visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,522 [DEBUG] Robot 4 estado available con tareas ['unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned', 'unassigned'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)]
-2025-05-20 11:12:22,523 [DEBUG] Mejor accion para el robot 4: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>)
-2025-05-20 11:12:22,524 [DEBUG] Expandido nodo hoja del robot 4 con accion ('take_task', 9)
-2025-05-20 11:12:22,527 [INFO] Actualizado arbol del robot 0 con recompensa 0.0
-2025-05-20 11:12:22,528 [INFO] Actualizado arbol del robot 1 con recompensa 0.0
-2025-05-20 11:12:22,529 [INFO] Actualizado arbol del robot 2 con recompensa 0.0
-2025-05-20 11:12:22,529 [INFO] Actualizado arbol del robot 3 con recompensa 0.0
-2025-05-20 11:12:22,530 [INFO] Actualizado arbol del robot 4 con recompensa 0.0
-2025-05-20 11:12:22,531 [DEBUG] Robot 0 disponible y sin tarea asignada.
-2025-05-20 11:12:22,531 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), visits=1, value=0.0 children=1) 
-2025-05-20 11:12:22,532 [DEBUG] Robot 0 recibe tarea 2
-2025-05-20 11:12:22,533 [DEBUG] Robot 1 disponible y sin tarea asignada.
-2025-05-20 11:12:22,535 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), visits=1, value=0.0 children=1) 
-2025-05-20 11:12:22,535 [DEBUG] Robot 1 recibe tarea 4
-2025-05-20 11:12:22,536 [DEBUG] Robot 2 disponible y sin tarea asignada.
-2025-05-20 11:12:22,537 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), visits=1, value=0.0 children=1) 
-2025-05-20 11:12:22,539 [DEBUG] Robot 2 recibe tarea 0
-2025-05-20 11:12:22,544 [DEBUG] Robot 3 disponible y sin tarea asignada.
-2025-05-20 11:12:22,546 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), visits=1, value=0.0 children=1) 
-2025-05-20 11:12:22,548 [DEBUG] Robot 3 recibe tarea 5
-2025-05-20 11:12:22,549 [DEBUG] Robot 4 disponible y sin tarea asignada.
-2025-05-20 11:12:22,551 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>), visits=1, value=0.0 children=1) 
-2025-05-20 11:12:22,553 [DEBUG] Robot 4 recibe tarea 9
-2025-05-20 11:12:22,554 [INFO] Estado actualizado:STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
- Robots: ['  Robot 0: State = available, Position = (5, 9)', '  Robot 1: State = available, Position = (1, 3)', '  Robot 2: State = available, Position = (7, 6)', '  Robot 3: State = available, Position = (1, 0)', '  Robot 4: State = available, Position = (8, 2)'] 
- Tasks: ['  Task 0: State = completed, Position = (9, 4)', '  Task 1: State = unassigned, Position = (0, 2)', '  Task 2: State = completed, Position = (4, 6)', '  Task 3: State = unassigned, Position = (1, 8)', '  Task 4: State = completed, Position = (6, 9)', '  Task 5: State = completed, Position = (2, 0)', '  Task 6: State = unassigned, Position = (1, 7)', '  Task 7: State = unassigned, Position = (2, 0)', '  Task 8: State = unassigned, Position = (7, 8)', '  Task 9: State = completed, Position = (7, 2)']
-2025-05-20 11:12:22,558 [DEBUG] Presupuesto actual: 99.0 | Tiempo: 1.0
-2025-05-20 11:12:22,562 [INFO] Ejecutando arbol de busqueda para cada robot.
-2025-05-20 11:12:22,563 [INFO] Ejecutando busqueda en arbol.
-2025-05-20 11:12:22,564 [DEBUG] Explorando arbol del robot 0 en nivel 1
-2025-05-20 11:12:22,566 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6690>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,567 [DEBUG] Robot 0 estado available con tareas ['completed', 'unassigned', 'completed', 'unassigned', 'completed', 'completed', 'unassigned', 'unassigned', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,568 [DEBUG] Mejor accion para el robot 0: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>)
-2025-05-20 11:12:22,569 [DEBUG] Expandido nodo hoja del robot 0 con accion ('take_task', 1)
-2025-05-20 11:12:22,570 [DEBUG] Explorando arbol del robot 1 en nivel 1
-2025-05-20 11:12:22,571 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6750>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,572 [DEBUG] Robot 1 estado available con tareas ['completed', 'unassigned', 'completed', 'unassigned', 'completed', 'completed', 'unassigned', 'unassigned', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,574 [DEBUG] Mejor accion para el robot 1: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>)
-2025-05-20 11:12:22,575 [DEBUG] Expandido nodo hoja del robot 1 con accion ('take_task', 6)
-2025-05-20 11:12:22,577 [DEBUG] Explorando arbol del robot 2 en nivel 1
-2025-05-20 11:12:22,578 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6610>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,579 [DEBUG] Robot 2 estado available con tareas ['completed', 'unassigned', 'completed', 'unassigned', 'completed', 'completed', 'unassigned', 'unassigned', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,582 [DEBUG] Mejor accion para el robot 2: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>)
-2025-05-20 11:12:22,583 [DEBUG] Expandido nodo hoja del robot 2 con accion ('take_task', 1)
-2025-05-20 11:12:22,584 [DEBUG] Explorando arbol del robot 3 en nivel 1
-2025-05-20 11:12:22,586 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6810>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,587 [DEBUG] Robot 3 estado available con tareas ['completed', 'unassigned', 'completed', 'unassigned', 'completed', 'completed', 'unassigned', 'unassigned', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,589 [DEBUG] Mejor accion para el robot 3: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>)
-2025-05-20 11:12:22,590 [DEBUG] Expandido nodo hoja del robot 3 con accion ('take_task', 7)
-2025-05-20 11:12:22,591 [DEBUG] Explorando arbol del robot 4 en nivel 1
-2025-05-20 11:12:22,599 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC69D0>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,601 [DEBUG] Robot 4 estado available con tareas ['completed', 'unassigned', 'completed', 'unassigned', 'completed', 'completed', 'unassigned', 'unassigned', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,603 [DEBUG] Mejor accion para el robot 4: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>)
-2025-05-20 11:12:22,609 [DEBUG] Expandido nodo hoja del robot 4 con accion ('take_task', 3)
-2025-05-20 11:12:22,614 [INFO] Actualizado arbol del robot 0 con recompensa 0.5
-2025-05-20 11:12:22,616 [INFO] Actualizado arbol del robot 1 con recompensa 0.5
-2025-05-20 11:12:22,616 [INFO] Actualizado arbol del robot 2 con recompensa 0.5
-2025-05-20 11:12:22,618 [INFO] Actualizado arbol del robot 3 con recompensa 0.5
-2025-05-20 11:12:22,618 [INFO] Actualizado arbol del robot 4 con recompensa 0.5
-2025-05-20 11:12:22,619 [DEBUG] Robot 0 disponible y sin tarea asignada.
-2025-05-20 11:12:22,620 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), visits=1, value=0.5 children=1) 
-2025-05-20 11:12:22,621 [DEBUG] Robot 0 recibe tarea 1
-2025-05-20 11:12:22,622 [DEBUG] Robot 1 disponible y sin tarea asignada.
-2025-05-20 11:12:22,629 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), visits=1, value=0.5 children=1) 
-2025-05-20 11:12:22,630 [DEBUG] Robot 1 recibe tarea 6
-2025-05-20 11:12:22,632 [DEBUG] Robot 2 disponible y sin tarea asignada.
-2025-05-20 11:12:22,632 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), visits=1, value=0.5 children=1) 
-2025-05-20 11:12:22,633 [DEBUG] Robot 2 recibe tarea 1
-2025-05-20 11:12:22,634 [DEBUG] Robot 3 disponible y sin tarea asignada.
-2025-05-20 11:12:22,635 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), visits=1, value=0.5 children=1) 
-2025-05-20 11:12:22,636 [DEBUG] Robot 3 recibe tarea 7
-2025-05-20 11:12:22,636 [DEBUG] Robot 4 disponible y sin tarea asignada.
-2025-05-20 11:12:22,637 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), visits=1, value=0.5 children=1) 
-2025-05-20 11:12:22,638 [DEBUG] Robot 4 recibe tarea 3
-2025-05-20 11:12:22,639 [INFO] Estado actualizado:STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
- Robots: ['  Robot 0: State = available, Position = (5, 9)', '  Robot 1: State = available, Position = (1, 3)', '  Robot 2: State = available, Position = (7, 6)', '  Robot 3: State = available, Position = (1, 0)', '  Robot 4: State = available, Position = (8, 2)'] 
- Tasks: ['  Task 0: State = completed, Position = (9, 4)', '  Task 1: State = completed, Position = (0, 2)', '  Task 2: State = completed, Position = (4, 6)', '  Task 3: State = completed, Position = (1, 8)', '  Task 4: State = completed, Position = (6, 9)', '  Task 5: State = completed, Position = (2, 0)', '  Task 6: State = completed, Position = (1, 7)', '  Task 7: State = completed, Position = (2, 0)', '  Task 8: State = unassigned, Position = (7, 8)', '  Task 9: State = completed, Position = (7, 2)']
-2025-05-20 11:12:22,641 [DEBUG] Presupuesto actual: 98.0 | Tiempo: 2.0
-2025-05-20 11:12:22,642 [INFO] Ejecutando arbol de busqueda para cada robot.
-2025-05-20 11:12:22,643 [INFO] Ejecutando busqueda en arbol.
-2025-05-20 11:12:22,644 [DEBUG] Explorando arbol del robot 0 en nivel 2
-2025-05-20 11:12:22,645 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,646 [DEBUG] Robot 0 estado available con tareas ['completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,647 [DEBUG] Mejor accion para el robot 0: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)
-2025-05-20 11:12:22,648 [DEBUG] Expandido nodo hoja del robot 0 con accion ('take_task', 8)
-2025-05-20 11:12:22,648 [DEBUG] Explorando arbol del robot 1 en nivel 2
-2025-05-20 11:12:22,649 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6890>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,650 [DEBUG] Robot 1 estado available con tareas ['completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,652 [DEBUG] Mejor accion para el robot 1: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)
-2025-05-20 11:12:22,652 [DEBUG] Expandido nodo hoja del robot 1 con accion ('take_task', 8)
-2025-05-20 11:12:22,653 [DEBUG] Explorando arbol del robot 2 en nivel 2
-2025-05-20 11:12:22,654 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6650>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,654 [DEBUG] Robot 2 estado available con tareas ['completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,655 [DEBUG] Mejor accion para el robot 2: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)
-2025-05-20 11:12:22,656 [DEBUG] Expandido nodo hoja del robot 2 con accion ('take_task', 8)
-2025-05-20 11:12:22,657 [DEBUG] Explorando arbol del robot 3 en nivel 2
-2025-05-20 11:12:22,658 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6910>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,659 [DEBUG] Robot 3 estado available con tareas ['completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,660 [DEBUG] Mejor accion para el robot 3: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)
-2025-05-20 11:12:22,661 [DEBUG] Expandido nodo hoja del robot 3 con accion ('take_task', 8)
-2025-05-20 11:12:22,662 [DEBUG] Explorando arbol del robot 4 en nivel 2
-2025-05-20 11:12:22,663 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=('complete_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC66D0>), visits=0, value=0.0 children=0)
-2025-05-20 11:12:22,665 [DEBUG] Robot 4 estado available con tareas ['completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'completed', 'unassigned', 'completed'] action: [('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)]
-2025-05-20 11:12:22,665 [DEBUG] Mejor accion para el robot 4: ('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>)
-2025-05-20 11:12:22,666 [DEBUG] Expandido nodo hoja del robot 4 con accion ('take_task', 8)
-2025-05-20 11:12:22,667 [INFO] Actualizado arbol del robot 0 con recompensa 0.9
-2025-05-20 11:12:22,667 [INFO] Actualizado arbol del robot 1 con recompensa 0.9
-2025-05-20 11:12:22,668 [INFO] Actualizado arbol del robot 2 con recompensa 0.9
-2025-05-20 11:12:22,669 [INFO] Actualizado arbol del robot 3 con recompensa 0.9
-2025-05-20 11:12:22,670 [INFO] Actualizado arbol del robot 4 con recompensa 0.9
-2025-05-20 11:12:22,671 [DEBUG] Robot 0 disponible y sin tarea asignada.
-2025-05-20 11:12:22,671 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), visits=1, value=0.9 children=1) 
-2025-05-20 11:12:22,672 [DEBUG] Robot 0 recibe tarea 8
-2025-05-20 11:12:22,673 [DEBUG] Robot 1 disponible y sin tarea asignada.
-2025-05-20 11:12:22,673 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), visits=1, value=0.9 children=1) 
-2025-05-20 11:12:22,674 [DEBUG] Robot 1 recibe tarea 8
-2025-05-20 11:12:22,675 [DEBUG] Robot 2 disponible y sin tarea asignada.
-2025-05-20 11:12:22,676 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), visits=1, value=0.9 children=1) 
-2025-05-20 11:12:22,677 [DEBUG] Robot 2 recibe tarea 8
-2025-05-20 11:12:22,678 [DEBUG] Robot 3 disponible y sin tarea asignada.
-2025-05-20 11:12:22,678 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), visits=1, value=0.9 children=1) 
-2025-05-20 11:12:22,679 [DEBUG] Robot 3 recibe tarea 8
-2025-05-20 11:12:22,679 [DEBUG] Robot 4 disponible y sin tarea asignada.
-2025-05-20 11:12:22,680 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001D7A5AC6990>), visits=1, value=0.9 children=1) 
-2025-05-20 11:12:22,681 [DEBUG] Robot 4 recibe tarea 8
-2025-05-20 11:12:22,681 [INFO] Estado actualizado:STATE ID: 3 | Time: 3.0 | Step: 1 | Budget: 97.0 
- Robots: ['  Robot 0: State = available, Position = (5, 9)', '  Robot 1: State = available, Position = (1, 3)', '  Robot 2: State = available, Position = (7, 6)', '  Robot 3: State = available, Position = (1, 0)', '  Robot 4: State = available, Position = (8, 2)'] 
- Tasks: ['  Task 0: State = completed, Position = (9, 4)', '  Task 1: State = completed, Position = (0, 2)', '  Task 2: State = completed, Position = (4, 6)', '  Task 3: State = completed, Position = (1, 8)', '  Task 4: State = completed, Position = (6, 9)', '  Task 5: State = completed, Position = (2, 0)', '  Task 6: State = completed, Position = (1, 7)', '  Task 7: State = completed, Position = (2, 0)', '  Task 8: State = completed, Position = (7, 8)', '  Task 9: State = completed, Position = (7, 2)']
+2025-05-20 18:55:24,657 [INFO] Iniciando simulacion.
+2025-05-20 18:55:24,658 [DEBUG] Estado de la simulacion: Budget: 100.0 | Time: 0
+2025-05-20 18:55:24,660 [DEBUG] Presupuesto actual: 100.0 | Tiempo: 0
+2025-05-20 18:55:24,660 [INFO] Ejecutando arbol de busqueda para cada robot.
+2025-05-20 18:55:24,661 [DEBUG] Inicializando arboles de busqueda para cada robot.
+2025-05-20 18:55:24,662 [INFO] Ejecutando busqueda en arbol.
+2025-05-20 18:55:24,662 [DEBUG] Explorando arbol del robot 0 en nivel 0
+2025-05-20 18:55:24,663 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=None, visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,663 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F53C450>
+2025-05-20 18:55:24,664 [DEBUG] Estado simulado inicial: STATE ID: 0 | Time: 0 | Step: 1 | Budget: 100.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = unassigned, Position = (1, 7)', '  Task 8: State = unassigned, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,665 [DEBUG] [Simulacion] Robot 0 en tiempo 0, estado: available, bateria: 100.00
+2025-05-20 18:55:24,665 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,666 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,667 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,667 [DEBUG] [Simulacion] Avanzando tiempo simulado a 1
+2025-05-20 18:55:24,667 [DEBUG] [Simulacion] Robot 0 en tiempo 1, estado: available, bateria: 95.65
+2025-05-20 18:55:24,668 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,668 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,669 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,670 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2
+2025-05-20 18:55:24,672 [DEBUG] [Simulacion] Robot 0 en tiempo 2, estado: available, bateria: 90.12
+2025-05-20 18:55:24,673 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,674 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,674 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,675 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3
+2025-05-20 18:55:24,675 [DEBUG] [Simulacion] Robot 0 en tiempo 3, estado: available, bateria: 84.28
+2025-05-20 18:55:24,675 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,676 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,677 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,677 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4
+2025-05-20 18:55:24,678 [DEBUG] [Simulacion] Robot 0 en tiempo 4, estado: available, bateria: 79.76
+2025-05-20 18:55:24,678 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,679 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,679 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,679 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5
+2025-05-20 18:55:24,680 [DEBUG] [Simulacion] Robot 0 en tiempo 5, estado: available, bateria: 75.15
+2025-05-20 18:55:24,681 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,681 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,682 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,682 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6
+2025-05-20 18:55:24,683 [DEBUG] [Simulacion] Robot 0 en tiempo 6, estado: available, bateria: 71.69
+2025-05-20 18:55:24,683 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,684 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,684 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,685 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7
+2025-05-20 18:55:24,686 [DEBUG] [Simulacion] Robot 0 en tiempo 7, estado: available, bateria: 66.66
+2025-05-20 18:55:24,686 [DEBUG] [Simulacion] Robot 0 asignado a tarea 7
+2025-05-20 18:55:24,687 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,688 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 7)
+2025-05-20 18:55:24,688 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8
+2025-05-20 18:55:24,689 [DEBUG] [Simulacion] Robot 0 en tiempo 8, estado: available, bateria: 63.75
+2025-05-20 18:55:24,690 [DEBUG] [Simulacion] Robot 0 asignado a tarea 8
+2025-05-20 18:55:24,690 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,691 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 8)
+2025-05-20 18:55:24,691 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9
+2025-05-20 18:55:24,692 [DEBUG] [Simulacion] Robot 0 en tiempo 9, estado: available, bateria: 59.28
+2025-05-20 18:55:24,693 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,693 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,694 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,695 [DEBUG] [Simulacion] Avanzando tiempo simulado a 10
+2025-05-20 18:55:24,696 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,697 [DEBUG] Explorando arbol del robot 1 en nivel 0
+2025-05-20 18:55:24,698 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=None, visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,699 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB5E029510>
+2025-05-20 18:55:24,700 [DEBUG] Estado simulado inicial: STATE ID: 0 | Time: 0 | Step: 1 | Budget: 100.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = unassigned, Position = (1, 7)', '  Task 8: State = unassigned, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,701 [DEBUG] [Simulacion] Robot 0 en tiempo 0, estado: available, bateria: 100.00
+2025-05-20 18:55:24,702 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,703 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,704 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,705 [DEBUG] [Simulacion] Avanzando tiempo simulado a 1
+2025-05-20 18:55:24,706 [DEBUG] [Simulacion] Robot 0 en tiempo 1, estado: available, bateria: 94.48
+2025-05-20 18:55:24,706 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,706 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,707 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,708 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2
+2025-05-20 18:55:24,708 [DEBUG] [Simulacion] Robot 0 en tiempo 2, estado: available, bateria: 89.85
+2025-05-20 18:55:24,709 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,710 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,711 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,712 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3
+2025-05-20 18:55:24,713 [DEBUG] [Simulacion] Robot 0 en tiempo 3, estado: available, bateria: 85.49
+2025-05-20 18:55:24,713 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,714 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,715 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,716 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4
+2025-05-20 18:55:24,716 [DEBUG] [Simulacion] Robot 0 en tiempo 4, estado: available, bateria: 80.70
+2025-05-20 18:55:24,716 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,717 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,718 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,719 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5
+2025-05-20 18:55:24,720 [DEBUG] [Simulacion] Robot 0 en tiempo 5, estado: available, bateria: 76.70
+2025-05-20 18:55:24,721 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,721 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,723 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,724 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6
+2025-05-20 18:55:24,724 [DEBUG] [Simulacion] Robot 0 en tiempo 6, estado: available, bateria: 71.84
+2025-05-20 18:55:24,724 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,725 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,725 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,725 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7
+2025-05-20 18:55:24,726 [DEBUG] [Simulacion] Robot 0 en tiempo 7, estado: available, bateria: 69.15
+2025-05-20 18:55:24,727 [DEBUG] [Simulacion] Robot 0 asignado a tarea 7
+2025-05-20 18:55:24,727 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,727 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 7)
+2025-05-20 18:55:24,728 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8
+2025-05-20 18:55:24,728 [DEBUG] [Simulacion] Robot 0 en tiempo 8, estado: available, bateria: 65.51
+2025-05-20 18:55:24,728 [DEBUG] [Simulacion] Robot 0 asignado a tarea 8
+2025-05-20 18:55:24,729 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,729 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 8)
+2025-05-20 18:55:24,729 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9
+2025-05-20 18:55:24,730 [DEBUG] [Simulacion] Robot 0 en tiempo 9, estado: available, bateria: 60.49
+2025-05-20 18:55:24,731 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,731 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,732 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,733 [DEBUG] [Simulacion] Avanzando tiempo simulado a 10
+2025-05-20 18:55:24,733 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,734 [DEBUG] Explorando arbol del robot 2 en nivel 0
+2025-05-20 18:55:24,734 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=None, visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,735 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F53C2D0>
+2025-05-20 18:55:24,736 [DEBUG] Estado simulado inicial: STATE ID: 0 | Time: 0 | Step: 1 | Budget: 100.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = unassigned, Position = (1, 7)', '  Task 8: State = unassigned, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,738 [DEBUG] [Simulacion] Robot 0 en tiempo 0, estado: available, bateria: 100.00
+2025-05-20 18:55:24,738 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,739 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,740 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,740 [DEBUG] [Simulacion] Avanzando tiempo simulado a 1
+2025-05-20 18:55:24,741 [DEBUG] [Simulacion] Robot 0 en tiempo 1, estado: available, bateria: 96.45
+2025-05-20 18:55:24,741 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,742 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,742 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,743 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2
+2025-05-20 18:55:24,743 [DEBUG] [Simulacion] Robot 0 en tiempo 2, estado: available, bateria: 92.06
+2025-05-20 18:55:24,744 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,744 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,744 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,745 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3
+2025-05-20 18:55:24,745 [DEBUG] [Simulacion] Robot 0 en tiempo 3, estado: available, bateria: 88.69
+2025-05-20 18:55:24,745 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,746 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,747 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,747 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4
+2025-05-20 18:55:24,748 [DEBUG] [Simulacion] Robot 0 en tiempo 4, estado: available, bateria: 85.59
+2025-05-20 18:55:24,748 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,749 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,749 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,750 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5
+2025-05-20 18:55:24,750 [DEBUG] [Simulacion] Robot 0 en tiempo 5, estado: available, bateria: 80.66
+2025-05-20 18:55:24,750 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,750 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,751 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,752 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6
+2025-05-20 18:55:24,753 [DEBUG] [Simulacion] Robot 0 en tiempo 6, estado: available, bateria: 75.60
+2025-05-20 18:55:24,753 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,754 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,755 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,756 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7
+2025-05-20 18:55:24,757 [DEBUG] [Simulacion] Robot 0 en tiempo 7, estado: available, bateria: 69.66
+2025-05-20 18:55:24,757 [DEBUG] [Simulacion] Robot 0 asignado a tarea 7
+2025-05-20 18:55:24,758 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,758 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 7)
+2025-05-20 18:55:24,759 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8
+2025-05-20 18:55:24,759 [DEBUG] [Simulacion] Robot 0 en tiempo 8, estado: available, bateria: 64.55
+2025-05-20 18:55:24,759 [DEBUG] [Simulacion] Robot 0 asignado a tarea 8
+2025-05-20 18:55:24,759 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,760 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 8)
+2025-05-20 18:55:24,761 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9
+2025-05-20 18:55:24,761 [DEBUG] [Simulacion] Robot 0 en tiempo 9, estado: available, bateria: 59.69
+2025-05-20 18:55:24,761 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,761 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,762 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,763 [DEBUG] [Simulacion] Avanzando tiempo simulado a 10
+2025-05-20 18:55:24,763 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,764 [DEBUG] Explorando arbol del robot 3 en nivel 0
+2025-05-20 18:55:24,764 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=None, visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,765 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F53CF10>
+2025-05-20 18:55:24,765 [DEBUG] Estado simulado inicial: STATE ID: 0 | Time: 0 | Step: 1 | Budget: 100.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = unassigned, Position = (1, 7)', '  Task 8: State = unassigned, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,766 [DEBUG] [Simulacion] Robot 0 en tiempo 0, estado: available, bateria: 100.00
+2025-05-20 18:55:24,766 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,767 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,767 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,768 [DEBUG] [Simulacion] Avanzando tiempo simulado a 1
+2025-05-20 18:55:24,768 [DEBUG] [Simulacion] Robot 0 en tiempo 1, estado: available, bateria: 96.75
+2025-05-20 18:55:24,770 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,771 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,771 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,772 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2
+2025-05-20 18:55:24,773 [DEBUG] [Simulacion] Robot 0 en tiempo 2, estado: available, bateria: 93.37
+2025-05-20 18:55:24,773 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,774 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,774 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,775 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3
+2025-05-20 18:55:24,775 [DEBUG] [Simulacion] Robot 0 en tiempo 3, estado: available, bateria: 87.94
+2025-05-20 18:55:24,776 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,776 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,776 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,777 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4
+2025-05-20 18:55:24,777 [DEBUG] [Simulacion] Robot 0 en tiempo 4, estado: available, bateria: 85.28
+2025-05-20 18:55:24,777 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,778 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,778 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,779 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5
+2025-05-20 18:55:24,779 [DEBUG] [Simulacion] Robot 0 en tiempo 5, estado: available, bateria: 81.44
+2025-05-20 18:55:24,780 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,781 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,781 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,782 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6
+2025-05-20 18:55:24,783 [DEBUG] [Simulacion] Robot 0 en tiempo 6, estado: available, bateria: 76.78
+2025-05-20 18:55:24,785 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,788 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,790 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,791 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7
+2025-05-20 18:55:24,792 [DEBUG] [Simulacion] Robot 0 en tiempo 7, estado: available, bateria: 73.42
+2025-05-20 18:55:24,792 [DEBUG] [Simulacion] Robot 0 asignado a tarea 7
+2025-05-20 18:55:24,793 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,794 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 7)
+2025-05-20 18:55:24,795 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8
+2025-05-20 18:55:24,795 [DEBUG] [Simulacion] Robot 0 en tiempo 8, estado: available, bateria: 70.03
+2025-05-20 18:55:24,796 [DEBUG] [Simulacion] Robot 0 asignado a tarea 8
+2025-05-20 18:55:24,797 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,797 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 8)
+2025-05-20 18:55:24,799 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9
+2025-05-20 18:55:24,799 [DEBUG] [Simulacion] Robot 0 en tiempo 9, estado: available, bateria: 66.17
+2025-05-20 18:55:24,800 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,800 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,801 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,802 [DEBUG] [Simulacion] Avanzando tiempo simulado a 10
+2025-05-20 18:55:24,804 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,805 [DEBUG] Explorando arbol del robot 4 en nivel 0
+2025-05-20 18:55:24,806 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=None, visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,807 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F56FD50>
+2025-05-20 18:55:24,808 [DEBUG] Estado simulado inicial: STATE ID: 0 | Time: 0 | Step: 1 | Budget: 100.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = unassigned, Position = (1, 7)', '  Task 8: State = unassigned, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,810 [DEBUG] [Simulacion] Robot 0 en tiempo 0, estado: available, bateria: 100.00
+2025-05-20 18:55:24,810 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,811 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,812 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,812 [DEBUG] [Simulacion] Avanzando tiempo simulado a 1
+2025-05-20 18:55:24,813 [DEBUG] [Simulacion] Robot 0 en tiempo 1, estado: available, bateria: 97.22
+2025-05-20 18:55:24,814 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,814 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,815 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,816 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2
+2025-05-20 18:55:24,816 [DEBUG] [Simulacion] Robot 0 en tiempo 2, estado: available, bateria: 91.57
+2025-05-20 18:55:24,817 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,817 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,818 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,820 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3
+2025-05-20 18:55:24,821 [DEBUG] [Simulacion] Robot 0 en tiempo 3, estado: available, bateria: 86.04
+2025-05-20 18:55:24,822 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,823 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,823 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,824 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4
+2025-05-20 18:55:24,825 [DEBUG] [Simulacion] Robot 0 en tiempo 4, estado: available, bateria: 81.97
+2025-05-20 18:55:24,825 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,826 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,827 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,828 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5
+2025-05-20 18:55:24,829 [DEBUG] [Simulacion] Robot 0 en tiempo 5, estado: available, bateria: 79.28
+2025-05-20 18:55:24,829 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,830 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,831 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,832 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6
+2025-05-20 18:55:24,833 [DEBUG] [Simulacion] Robot 0 en tiempo 6, estado: available, bateria: 73.67
+2025-05-20 18:55:24,833 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,834 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,834 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,835 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7
+2025-05-20 18:55:24,836 [DEBUG] [Simulacion] Robot 0 en tiempo 7, estado: available, bateria: 69.92
+2025-05-20 18:55:24,837 [DEBUG] [Simulacion] Robot 0 asignado a tarea 7
+2025-05-20 18:55:24,838 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,839 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 7)
+2025-05-20 18:55:24,840 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8
+2025-05-20 18:55:24,840 [DEBUG] [Simulacion] Robot 0 en tiempo 8, estado: available, bateria: 66.00
+2025-05-20 18:55:24,841 [DEBUG] [Simulacion] Robot 0 asignado a tarea 8
+2025-05-20 18:55:24,841 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,842 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 8)
+2025-05-20 18:55:24,842 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9
+2025-05-20 18:55:24,843 [DEBUG] [Simulacion] Robot 0 en tiempo 9, estado: available, bateria: 60.66
+2025-05-20 18:55:24,843 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,844 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,844 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,845 [DEBUG] [Simulacion] Avanzando tiempo simulado a 10
+2025-05-20 18:55:24,845 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,845 [INFO] Actualizado arbol del robot 0 con recompensa 0.0
+2025-05-20 18:55:24,846 [INFO] Actualizado arbol del robot 1 con recompensa 0.0
+2025-05-20 18:55:24,847 [INFO] Actualizado arbol del robot 2 con recompensa 0.0
+2025-05-20 18:55:24,847 [INFO] Actualizado arbol del robot 3 con recompensa 0.0
+2025-05-20 18:55:24,847 [INFO] Actualizado arbol del robot 4 con recompensa 0.0
+2025-05-20 18:55:24,848 [DEBUG] Robot 0 disponible y sin tarea asignada.
+2025-05-20 18:55:24,848 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DE90>), visits=1, value=0.0 children=1) 
+2025-05-20 18:55:24,849 [DEBUG] Robot 0 recibe tarea 0
+2025-05-20 18:55:24,849 [DEBUG] Robot 0 no pudo completar la tarea 0
+2025-05-20 18:55:24,849 [DEBUG] Robot 0 - bateria actual: 96.14
+2025-05-20 18:55:24,850 [DEBUG] Robot 1 disponible y sin tarea asignada.
+2025-05-20 18:55:24,850 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F950>), visits=1, value=0.0 children=1) 
+2025-05-20 18:55:24,851 [DEBUG] Robot 1 recibe tarea 7
+2025-05-20 18:55:24,851 [DEBUG] Robot 1 completo la tarea 7
+2025-05-20 18:55:24,852 [DEBUG] Robot 1 - bateria actual: 94.61
+2025-05-20 18:55:24,852 [DEBUG] Robot 2 disponible y sin tarea asignada.
+2025-05-20 18:55:24,853 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F910>), visits=1, value=0.0 children=1) 
+2025-05-20 18:55:24,854 [DEBUG] Robot 2 recibe tarea 6
+2025-05-20 18:55:24,855 [DEBUG] Robot 2 no pudo completar la tarea 6
+2025-05-20 18:55:24,856 [DEBUG] Robot 2 - bateria actual: 94.10
+2025-05-20 18:55:24,856 [DEBUG] Robot 3 disponible y sin tarea asignada.
+2025-05-20 18:55:24,857 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F990>), visits=1, value=0.0 children=1) 
+2025-05-20 18:55:24,857 [DEBUG] Robot 3 recibe tarea 8
+2025-05-20 18:55:24,858 [DEBUG] Robot 3 completo la tarea 8
+2025-05-20 18:55:24,858 [DEBUG] Robot 3 - bateria actual: 96.18
+2025-05-20 18:55:24,858 [DEBUG] Robot 4 disponible y sin tarea asignada.
+2025-05-20 18:55:24,859 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DED0>), visits=1, value=0.0 children=1) 
+2025-05-20 18:55:24,859 [DEBUG] Robot 4 recibe tarea 2
+2025-05-20 18:55:24,860 [DEBUG] Robot 4 no pudo completar la tarea 2
+2025-05-20 18:55:24,860 [DEBUG] Robot 4 - bateria actual: 96.98
+2025-05-20 18:55:24,861 [INFO] Estado actualizado:STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,861 [DEBUG] Presupuesto actual: 99.0 | Tiempo: 1.0
+2025-05-20 18:55:24,862 [INFO] Ejecutando arbol de busqueda para cada robot.
+2025-05-20 18:55:24,862 [INFO] Ejecutando busqueda en arbol.
+2025-05-20 18:55:24,863 [DEBUG] Explorando arbol del robot 0 en nivel 1
+2025-05-20 18:55:24,864 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DE90>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,864 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5A8510>
+2025-05-20 18:55:24,864 [DEBUG] Estado simulado inicial: STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,866 [DEBUG] [Simulacion] Robot 0 en tiempo 1.0, estado: available, bateria: 96.14
+2025-05-20 18:55:24,866 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,866 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,867 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,867 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2.0
+2025-05-20 18:55:24,867 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 92.90
+2025-05-20 18:55:24,869 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,869 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,870 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,871 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:24,872 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 87.29
+2025-05-20 18:55:24,872 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,873 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,873 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,874 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:24,875 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 83.08
+2025-05-20 18:55:24,875 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,875 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,876 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,877 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:24,877 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 78.92
+2025-05-20 18:55:24,878 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,878 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,880 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,880 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:24,881 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 74.38
+2025-05-20 18:55:24,881 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,882 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,882 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,883 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:24,883 [DEBUG] [Simulacion] Robot 0 en tiempo 7.0, estado: available, bateria: 68.93
+2025-05-20 18:55:24,883 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:24,884 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,884 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:24,884 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8.0
+2025-05-20 18:55:24,886 [DEBUG] [Simulacion] Robot 0 en tiempo 8.0, estado: available, bateria: 64.09
+2025-05-20 18:55:24,886 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:24,888 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,888 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:24,889 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9.0
+2025-05-20 18:55:24,890 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:24,890 [DEBUG] Explorando arbol del robot 1 en nivel 1
+2025-05-20 18:55:24,891 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F950>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:24,892 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5A8690>
+2025-05-20 18:55:24,892 [DEBUG] Estado simulado inicial: STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:24,893 [DEBUG] [Simulacion] Robot 0 en tiempo 1.0, estado: available, bateria: 96.14
+2025-05-20 18:55:24,893 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:24,894 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,895 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:24,895 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2.0
+2025-05-20 18:55:24,896 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 93.48
+2025-05-20 18:55:24,897 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:24,897 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,898 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:24,899 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:24,899 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 88.41
+2025-05-20 18:55:24,900 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:24,901 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,901 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:24,901 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:24,903 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 84.49
+2025-05-20 18:55:24,903 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:24,904 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,905 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:24,906 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:24,907 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 80.11
+2025-05-20 18:55:24,949 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:24,953 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,967 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:24,968 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:24,970 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 75.89
+2025-05-20 18:55:24,970 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:24,970 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:24,971 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:24,972 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:24,985 [DEBUG] [Simulacion] Robot 0 en tiempo 7.0, estado: available, bateria: 72.30
+2025-05-20 18:55:24,999 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:25,001 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,002 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:25,004 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8.0
+2025-05-20 18:55:25,005 [DEBUG] [Simulacion] Robot 0 en tiempo 8.0, estado: available, bateria: 69.38
+2025-05-20 18:55:25,006 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,007 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,008 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,009 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9.0
+2025-05-20 18:55:25,010 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,010 [DEBUG] Explorando arbol del robot 2 en nivel 1
+2025-05-20 18:55:25,011 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F910>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,012 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5AB750>
+2025-05-20 18:55:25,012 [DEBUG] Estado simulado inicial: STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,013 [DEBUG] [Simulacion] Robot 0 en tiempo 1.0, estado: available, bateria: 96.14
+2025-05-20 18:55:25,014 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,014 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,015 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,015 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2.0
+2025-05-20 18:55:25,016 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 93.40
+2025-05-20 18:55:25,017 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,017 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,019 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,021 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,023 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 89.99
+2025-05-20 18:55:25,025 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:25,027 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,033 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:25,034 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,034 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 84.99
+2025-05-20 18:55:25,035 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:25,036 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,037 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:25,038 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,039 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 81.35
+2025-05-20 18:55:25,039 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,040 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,040 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,041 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,042 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 76.12
+2025-05-20 18:55:25,042 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,043 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,043 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,044 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,044 [DEBUG] [Simulacion] Robot 0 en tiempo 7.0, estado: available, bateria: 70.27
+2025-05-20 18:55:25,045 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:25,045 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,045 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:25,046 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8.0
+2025-05-20 18:55:25,046 [DEBUG] [Simulacion] Robot 0 en tiempo 8.0, estado: available, bateria: 65.04
+2025-05-20 18:55:25,046 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,047 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,047 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,048 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9.0
+2025-05-20 18:55:25,048 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,049 [DEBUG] Explorando arbol del robot 3 en nivel 1
+2025-05-20 18:55:25,049 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F990>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,050 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5AB790>
+2025-05-20 18:55:25,050 [DEBUG] Estado simulado inicial: STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,051 [DEBUG] [Simulacion] Robot 0 en tiempo 1.0, estado: available, bateria: 96.14
+2025-05-20 18:55:25,052 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,053 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,054 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,055 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2.0
+2025-05-20 18:55:25,055 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 92.53
+2025-05-20 18:55:25,056 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,056 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,057 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,057 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,057 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 88.56
+2025-05-20 18:55:25,058 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:25,059 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,059 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:25,059 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,060 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 84.06
+2025-05-20 18:55:25,060 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:25,061 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,061 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:25,061 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,062 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 78.35
+2025-05-20 18:55:25,062 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,062 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,063 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,063 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,064 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 73.73
+2025-05-20 18:55:25,064 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,064 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,065 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,065 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,066 [DEBUG] [Simulacion] Robot 0 en tiempo 7.0, estado: available, bateria: 68.35
+2025-05-20 18:55:25,066 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:25,066 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,067 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:25,067 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8.0
+2025-05-20 18:55:25,067 [DEBUG] [Simulacion] Robot 0 en tiempo 8.0, estado: available, bateria: 64.68
+2025-05-20 18:55:25,067 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,069 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,069 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,070 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9.0
+2025-05-20 18:55:25,071 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,072 [DEBUG] Explorando arbol del robot 4 en nivel 1
+2025-05-20 18:55:25,073 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DED0>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,074 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5AB650>
+2025-05-20 18:55:25,074 [DEBUG] Estado simulado inicial: STATE ID: 1 | Time: 1.0 | Step: 1 | Budget: 99.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = unassigned, Position = (8, 6)', '  Task 3: State = unassigned, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = unassigned, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,075 [DEBUG] [Simulacion] Robot 0 en tiempo 1.0, estado: available, bateria: 96.14
+2025-05-20 18:55:25,075 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,076 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,076 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,077 [DEBUG] [Simulacion] Avanzando tiempo simulado a 2.0
+2025-05-20 18:55:25,077 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 93.18
+2025-05-20 18:55:25,078 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,078 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,078 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,078 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,079 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 88.20
+2025-05-20 18:55:25,079 [DEBUG] [Simulacion] Robot 0 asignado a tarea 2
+2025-05-20 18:55:25,079 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,080 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 2)
+2025-05-20 18:55:25,080 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,080 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 84.57
+2025-05-20 18:55:25,080 [DEBUG] [Simulacion] Robot 0 asignado a tarea 3
+2025-05-20 18:55:25,081 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,081 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 3)
+2025-05-20 18:55:25,082 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,082 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 79.90
+2025-05-20 18:55:25,082 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,083 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,083 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,084 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,084 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 74.29
+2025-05-20 18:55:25,085 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,085 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,086 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,087 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,089 [DEBUG] [Simulacion] Robot 0 en tiempo 7.0, estado: available, bateria: 70.84
+2025-05-20 18:55:25,089 [DEBUG] [Simulacion] Robot 0 asignado a tarea 6
+2025-05-20 18:55:25,090 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,091 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 6)
+2025-05-20 18:55:25,092 [DEBUG] [Simulacion] Avanzando tiempo simulado a 8.0
+2025-05-20 18:55:25,092 [DEBUG] [Simulacion] Robot 0 en tiempo 8.0, estado: available, bateria: 66.27
+2025-05-20 18:55:25,093 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,093 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,093 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,094 [DEBUG] [Simulacion] Avanzando tiempo simulado a 9.0
+2025-05-20 18:55:25,095 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,095 [INFO] Actualizado arbol del robot 0 con recompensa 0.2
+2025-05-20 18:55:25,096 [INFO] Actualizado arbol del robot 1 con recompensa 0.2
+2025-05-20 18:55:25,096 [INFO] Actualizado arbol del robot 2 con recompensa 0.2
+2025-05-20 18:55:25,097 [INFO] Actualizado arbol del robot 3 con recompensa 0.2
+2025-05-20 18:55:25,098 [INFO] Actualizado arbol del robot 4 con recompensa 0.2
+2025-05-20 18:55:25,098 [DEBUG] Robot 0 disponible y sin tarea asignada.
+2025-05-20 18:55:25,098 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F910>), visits=1, value=0.2 children=1) 
+2025-05-20 18:55:25,099 [DEBUG] Robot 0 recibe tarea 6
+2025-05-20 18:55:25,099 [DEBUG] Robot 0 completo la tarea 6
+2025-05-20 18:55:25,100 [DEBUG] Robot 0 - bateria actual: 91.43
+2025-05-20 18:55:25,101 [DEBUG] Robot 1 disponible y sin tarea asignada.
+2025-05-20 18:55:25,101 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F8D0>), visits=1, value=0.2 children=1) 
+2025-05-20 18:55:25,102 [DEBUG] Robot 1 recibe tarea 5
+2025-05-20 18:55:25,104 [DEBUG] Robot 1 no pudo completar la tarea 5
+2025-05-20 18:55:25,105 [DEBUG] Robot 1 - bateria actual: 89.29
+2025-05-20 18:55:25,106 [DEBUG] Robot 2 disponible y sin tarea asignada.
+2025-05-20 18:55:25,107 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DED0>), visits=1, value=0.2 children=1) 
+2025-05-20 18:55:25,107 [DEBUG] Robot 2 recibe tarea 2
+2025-05-20 18:55:25,108 [DEBUG] Robot 2 completo la tarea 2
+2025-05-20 18:55:25,108 [DEBUG] Robot 2 - bateria actual: 89.36
+2025-05-20 18:55:25,109 [DEBUG] Robot 3 disponible y sin tarea asignada.
+2025-05-20 18:55:25,110 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52E5D0>), visits=1, value=0.2 children=1) 
+2025-05-20 18:55:25,110 [DEBUG] Robot 3 recibe tarea 3
+2025-05-20 18:55:25,110 [DEBUG] Robot 3 completo la tarea 3
+2025-05-20 18:55:25,111 [DEBUG] Robot 3 - bateria actual: 91.07
+2025-05-20 18:55:25,111 [DEBUG] Robot 4 disponible y sin tarea asignada.
+2025-05-20 18:55:25,112 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F890>), visits=1, value=0.2 children=1) 
+2025-05-20 18:55:25,113 [DEBUG] Robot 4 recibe tarea 9
+2025-05-20 18:55:25,114 [DEBUG] Robot 4 no pudo completar la tarea 9
+2025-05-20 18:55:25,115 [DEBUG] Robot 4 - bateria actual: 92.25
+2025-05-20 18:55:25,115 [INFO] Estado actualizado:STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,117 [DEBUG] Presupuesto actual: 98.0 | Tiempo: 2.0
+2025-05-20 18:55:25,118 [INFO] Ejecutando arbol de busqueda para cada robot.
+2025-05-20 18:55:25,120 [INFO] Ejecutando busqueda en arbol.
+2025-05-20 18:55:25,121 [DEBUG] Explorando arbol del robot 0 en nivel 2
+2025-05-20 18:55:25,123 [DEBUG] Nodo actual: TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F910>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,124 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5F8D10>
+2025-05-20 18:55:25,125 [DEBUG] Estado simulado inicial: STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,126 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 91.43
+2025-05-20 18:55:25,127 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,127 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,128 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,129 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,130 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 88.17
+2025-05-20 18:55:25,131 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,132 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,133 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,134 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,134 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 82.57
+2025-05-20 18:55:25,136 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,137 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,138 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,140 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,141 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 78.32
+2025-05-20 18:55:25,142 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,143 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,144 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,145 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,146 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 74.94
+2025-05-20 18:55:25,146 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,147 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,148 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,148 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,149 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,150 [DEBUG] Explorando arbol del robot 1 en nivel 2
+2025-05-20 18:55:25,151 [DEBUG] Nodo actual: TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F8D0>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,152 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5E0150>
+2025-05-20 18:55:25,153 [DEBUG] Estado simulado inicial: STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,155 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 91.43
+2025-05-20 18:55:25,155 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,156 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,157 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,157 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,158 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 88.78
+2025-05-20 18:55:25,159 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,160 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,161 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,161 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,162 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 85.03
+2025-05-20 18:55:25,163 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,164 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,164 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,165 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,166 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 79.17
+2025-05-20 18:55:25,167 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,168 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,169 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,169 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,172 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 73.52
+2025-05-20 18:55:25,173 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,174 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,175 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,175 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,176 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,177 [DEBUG] Explorando arbol del robot 2 en nivel 2
+2025-05-20 18:55:25,177 [DEBUG] Nodo actual: TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DED0>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,178 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5E3E50>
+2025-05-20 18:55:25,179 [DEBUG] Estado simulado inicial: STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,180 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 91.43
+2025-05-20 18:55:25,181 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,181 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,182 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,183 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,183 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 86.08
+2025-05-20 18:55:25,184 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,185 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,185 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,186 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,188 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 80.53
+2025-05-20 18:55:25,188 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,189 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,190 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,191 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,191 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 75.02
+2025-05-20 18:55:25,192 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,193 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,193 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,194 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,194 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 72.44
+2025-05-20 18:55:25,195 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,196 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,197 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,198 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,198 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,199 [DEBUG] Explorando arbol del robot 3 en nivel 2
+2025-05-20 18:55:25,199 [DEBUG] Nodo actual: TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52E5D0>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,200 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5F9090>
+2025-05-20 18:55:25,201 [DEBUG] Estado simulado inicial: STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,202 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 91.43
+2025-05-20 18:55:25,203 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,204 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,205 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,206 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,207 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 85.96
+2025-05-20 18:55:25,208 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,208 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,209 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,210 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,210 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 83.42
+2025-05-20 18:55:25,211 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,211 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,212 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,213 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,214 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 78.91
+2025-05-20 18:55:25,214 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,215 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,215 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,216 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,216 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 73.49
+2025-05-20 18:55:25,217 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,218 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,219 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,220 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,221 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,222 [DEBUG] Explorando arbol del robot 4 en nivel 2
+2025-05-20 18:55:25,223 [DEBUG] Nodo actual: TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F890>), visits=0, value=0.0 children=0)
+2025-05-20 18:55:25,224 [INFO] Ejecutando default_policy desde el nodo <mrta_u_library.src.core.treeNode.TreeNode object at 0x000001BB6F5F90D0>
+2025-05-20 18:55:25,225 [DEBUG] Estado simulado inicial: STATE ID: 2 | Time: 2.0 | Step: 1 | Budget: 98.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = unassigned, Position = (0, 4)', '  Task 1: State = unassigned, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = unassigned, Position = (7, 0)', '  Task 5: State = unassigned, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = unassigned, Position = (8, 1)']
+2025-05-20 18:55:25,226 [DEBUG] [Simulacion] Robot 0 en tiempo 2.0, estado: available, bateria: 91.43
+2025-05-20 18:55:25,226 [DEBUG] [Simulacion] Robot 0 asignado a tarea 0
+2025-05-20 18:55:25,227 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,227 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 0)
+2025-05-20 18:55:25,228 [DEBUG] [Simulacion] Avanzando tiempo simulado a 3.0
+2025-05-20 18:55:25,229 [DEBUG] [Simulacion] Robot 0 en tiempo 3.0, estado: available, bateria: 87.65
+2025-05-20 18:55:25,229 [DEBUG] [Simulacion] Robot 0 asignado a tarea 1
+2025-05-20 18:55:25,230 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,231 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 1)
+2025-05-20 18:55:25,231 [DEBUG] [Simulacion] Avanzando tiempo simulado a 4.0
+2025-05-20 18:55:25,232 [DEBUG] [Simulacion] Robot 0 en tiempo 4.0, estado: available, bateria: 81.98
+2025-05-20 18:55:25,232 [DEBUG] [Simulacion] Robot 0 asignado a tarea 4
+2025-05-20 18:55:25,233 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,234 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 4)
+2025-05-20 18:55:25,234 [DEBUG] [Simulacion] Avanzando tiempo simulado a 5.0
+2025-05-20 18:55:25,236 [DEBUG] [Simulacion] Robot 0 en tiempo 5.0, estado: available, bateria: 78.50
+2025-05-20 18:55:25,237 [DEBUG] [Simulacion] Robot 0 asignado a tarea 5
+2025-05-20 18:55:25,238 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,239 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 5)
+2025-05-20 18:55:25,240 [DEBUG] [Simulacion] Avanzando tiempo simulado a 6.0
+2025-05-20 18:55:25,241 [DEBUG] [Simulacion] Robot 0 en tiempo 6.0, estado: available, bateria: 72.72
+2025-05-20 18:55:25,242 [DEBUG] [Simulacion] Robot 0 asignado a tarea 9
+2025-05-20 18:55:25,242 [DEBUG] [Simulacion] Acciones posibles del robot 0: 2
+2025-05-20 18:55:25,242 [DEBUG] [Simulacion] Robot 0 ejecuta accion: ('complete_task', 9)
+2025-05-20 18:55:25,243 [DEBUG] [Simulacion] Avanzando tiempo simulado a 7.0
+2025-05-20 18:55:25,243 [DEBUG] [Simulacion] Recompensa calculada para default_policy: 1.0
+2025-05-20 18:55:25,244 [INFO] Actualizado arbol del robot 0 con recompensa 0.5
+2025-05-20 18:55:25,245 [INFO] Actualizado arbol del robot 1 con recompensa 0.5
+2025-05-20 18:55:25,246 [INFO] Actualizado arbol del robot 2 con recompensa 0.5
+2025-05-20 18:55:25,246 [INFO] Actualizado arbol del robot 3 con recompensa 0.5
+2025-05-20 18:55:25,247 [INFO] Actualizado arbol del robot 4 con recompensa 0.5
+2025-05-20 18:55:25,247 [DEBUG] Robot 0 disponible y sin tarea asignada.
+2025-05-20 18:55:25,248 [DEBUG] Tree Node Robot TreeNode(robot_id=0, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52E7D0>), visits=1, value=0.5 children=1) 
+2025-05-20 18:55:25,249 [DEBUG] Robot 0 recibe tarea 4
+2025-05-20 18:55:25,249 [DEBUG] Robot 0 completo la tarea 4
+2025-05-20 18:55:25,250 [DEBUG] Robot 0 - bateria actual: 87.96
+2025-05-20 18:55:25,251 [DEBUG] Robot 1 disponible y sin tarea asignada.
+2025-05-20 18:55:25,252 [DEBUG] Tree Node Robot TreeNode(robot_id=1, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DF10>), visits=1, value=0.5 children=1) 
+2025-05-20 18:55:25,253 [DEBUG] Robot 1 recibe tarea 1
+2025-05-20 18:55:25,254 [DEBUG] Robot 1 completo la tarea 1
+2025-05-20 18:55:25,254 [DEBUG] Robot 1 - bateria actual: 85.05
+2025-05-20 18:55:25,255 [DEBUG] Robot 2 disponible y sin tarea asignada.
+2025-05-20 18:55:25,256 [DEBUG] Tree Node Robot TreeNode(robot_id=2, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F890>), visits=1, value=0.5 children=1) 
+2025-05-20 18:55:25,257 [DEBUG] Robot 2 recibe tarea 9
+2025-05-20 18:55:25,258 [DEBUG] Robot 2 completo la tarea 9
+2025-05-20 18:55:25,258 [DEBUG] Robot 2 - bateria actual: 84.82
+2025-05-20 18:55:25,259 [DEBUG] Robot 3 disponible y sin tarea asignada.
+2025-05-20 18:55:25,259 [DEBUG] Tree Node Robot TreeNode(robot_id=3, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52F8D0>), visits=1, value=0.5 children=1) 
+2025-05-20 18:55:25,260 [DEBUG] Robot 3 recibe tarea 5
+2025-05-20 18:55:25,261 [DEBUG] Robot 3 completo la tarea 5
+2025-05-20 18:55:25,261 [DEBUG] Robot 3 - bateria actual: 86.51
+2025-05-20 18:55:25,262 [DEBUG] Robot 4 disponible y sin tarea asignada.
+2025-05-20 18:55:25,263 [DEBUG] Tree Node Robot TreeNode(robot_id=4, action=('take_task', <mrta_u_library.src.core.task.Task object at 0x000001BB6F52DE90>), visits=1, value=0.5 children=1) 
+2025-05-20 18:55:25,264 [DEBUG] Robot 4 recibe tarea 0
+2025-05-20 18:55:25,264 [DEBUG] Robot 4 completo la tarea 0
+2025-05-20 18:55:25,265 [DEBUG] Robot 4 - bateria actual: 88.10
+2025-05-20 18:55:25,266 [INFO] Estado actualizado:STATE ID: 3 | Time: 3.0 | Step: 1 | Budget: 97.0 
+ Robots: ['  Robot 0: State = available, Position = (5, 2)', '  Robot 1: State = available, Position = (8, 0)', '  Robot 2: State = available, Position = (0, 0)', '  Robot 3: State = available, Position = (2, 8)', '  Robot 4: State = available, Position = (3, 7)'] 
+ Tasks: ['  Task 0: State = completed, Position = (0, 4)', '  Task 1: State = completed, Position = (2, 3)', '  Task 2: State = completed, Position = (8, 6)', '  Task 3: State = completed, Position = (8, 8)', '  Task 4: State = completed, Position = (7, 0)', '  Task 5: State = completed, Position = (5, 3)', '  Task 6: State = completed, Position = (5, 9)', '  Task 7: State = completed, Position = (1, 7)', '  Task 8: State = completed, Position = (5, 8)', '  Task 9: State = completed, Position = (8, 1)']

@@ -40,7 +40,7 @@ class Task:
             self.completed = True
             self.time_completed = self.time_assigned
         else:
-            self.state = 'unsassigned'
+            self.state = 'unassigned'
             self.completed = False
             self.time_completed = 0.0
             self.time_assigned = 0.0

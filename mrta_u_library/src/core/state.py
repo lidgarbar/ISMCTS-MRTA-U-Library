@@ -1,23 +1,6 @@
 import numpy as np
 from typing import List, Dict
 
-# Definimos los posibles valores de los estados de robots y tareas
-ROBOT_STATES = {
-    'available': 0,
-    'busy': 1,
-    'exhausted': 2,
-    'waiting': 4,
-    'finished': 5,
-    'recharging': 6
-}
-
-TASK_STATES = {
-    'uncompleted': 0,
-    'assigned': 1,
-    'completed': 2,
-    'waiting': 3,
-    'failed': 4
-}
 
 class State:
     """
