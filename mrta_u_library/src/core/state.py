@@ -7,21 +7,13 @@ class State:
     Representa el estado de la simulación en un momento dado.
     """
 
-    def __init__(
-        self,
-        id: int,
-        robots: List[object],
-        tasks: List[object],
-        time: float,
-        step: int,
-        budget: float = 100.0
-    ):
-        self.id: int = id
-        self.robots: List[object] = robots
-        self.tasks: List[object] = tasks
-        self.time: float = time
-        self.step: int = step
-        self.budget: float = budget
+    def __init__(self,id: int,robots: List[object],tasks: List[object],time: float,step: int,budget: float = 100.0) -> None:
+        self.id = id
+        self.robots = robots
+        self.tasks = tasks
+        self.time = time
+        self.step = step
+        self.budget = budget
 
     def is_finished(self) -> bool:
         """
@@ -53,7 +45,7 @@ class State:
         Imprime un resumen legible del estado actual de la simulación.
         """
         robots=[(f"  Robot {robot.id}: State = {robot.state}, Position = {robot.position}") for robot in self.robots]
-        tasks = [(f"  Task {task.id}: State = {task.state}, Position = {task.position}") for task in self.tasks]
+        tasks = [(f"  Task {task.id}: State = {task.state}, Time Completed = {task.time_completed}") for task in self.tasks]
         return (f"STATE ID: {self.id} | Time: {self.time} | Step: {self.step} | Budget: {self.budget} \n Robots: {robots} \n Tasks: {tasks}")
         
     def print(self) -> None:

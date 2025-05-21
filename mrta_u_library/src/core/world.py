@@ -13,9 +13,6 @@ class World(WorldInterface):
                  grid_size: tuple = (10, 10), task_completion: Union[Callable[[], bool], float] = 0.8,
                  task_costs: Union[float, Dict[int, float]] = 1.0, time_step: float = 1.0,
                  assignment_policy: Callable = None, budget: float = 100.0) -> None:
-        """
-        Inicializa el mundo con las configuraciones necesarias.
-        """
         self.grid_size = np.array(grid_size, dtype=int)
         self.time_step = time_step
         self.num_robots = num_robots
@@ -113,3 +110,19 @@ class World(WorldInterface):
                     return task
         
         return None    
+    
+    def clone(self):
+        """
+        Clona el mundo actual, creando una nueva instancia con los mismos atributos.
+        """
+        return World(
+            num_robots=self.num_robots,
+            num_tasks=self.num_tasks,
+            num_stations=self.num_stations,
+            grid_size=self.grid_size,
+            task_completion=self.task_completion_function,
+            task_costs=self.task_costs,
+            time_step=self.time_step,
+            assignment_policy=self.assignment_policy,
+            budget=self.budget
+        )

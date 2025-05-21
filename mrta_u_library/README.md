@@ -2,25 +2,14 @@
 
 ## Prioridad tareas a realizar
 
-1. Añadir interfaz sim -> devuelve mundo actualizado. Ponerlo con parametros para que el world lo utilice tambien. Para definir las probabilidades es importante que sea paramétrico. Definir input y output.
-2. Añadir interfaz world.
-3. Añadir clase log para ir guardando los eventos.
-4. Realizar la implementación del world.
-5. Realizar la implementación del sim.
-6. Aplicar los algoritmos.
-7. Realizar el solver.
-8. Comparar la ejecución con los de la implementación de Ignacio para ver que sale los mismos resultados.
+1. Aplicar los algoritmos.
+2. Comparar la ejecución con los de la implementación de Ignacio para ver que sale los mismos resultados.
 
 ## Tareas en paralelo
 
-- Intentar generar un log (con el algoritmo usado) con el histórico despues de que el solver acabe, lo usaremos posteriormente para sacar las métricas y generar una visualización.
 - Definir como se realizan las métricas y estadísticas despues de ejecutar.
-- Realizar las simulación haciendo uso del log y el histórico.
-- Realizar el generador de escenarios.
 
 ## Ideas
-
-- Definir eventos con marcas de tiempo para que cada vez que sea haga algo con el solver. Y se use marcas de tiempo para meterlo en el histórico.
 
 ## Description
 
@@ -34,64 +23,17 @@ The library is designed with a modular structure based on interfaces to allow ex
 
 The following interfaces define the general behavior of key components:
 
-- **`MovementStrategy`**: Defines how a robot moves in the environment.
-
-  ```python
-  class MovementStrategy(ABC):
-      @abstractmethod
-      def move(self, robot: 'Robot', destination: tuple[int, int]):
-          pass
-  ```
-
-  - **Parameters:**
-    - `robot`: The robot to move.
-    - `destination`: A tuple representing the target position.
-
-- **`BatteryManagement`**: Manages battery recharging at charging stations.
-
-  ```python
-  class BatteryManagement(ABC):
-      @abstractmethod
-      def recharge(self, robot: 'Robot') -> None:
-          pass
-  ```
-
-  - **Parameters:**
-    - `robot`: The robot whose battery needs recharging.
-
-- **`EnvironmentGenerator`**: Defines how the environment is generated, specifying the number of robots, tasks, charging stations, and whether it is 2D or 3D.
-
-  ```python
-  class EnvironmentGenerator(ABC):
-      @abstractmethod
-      def generate_environment(self, robots: list['Robot'], tasks: list['Task'], num_charging_stations: int, dimension: str) -> 'Environment':
-          pass
-  ```
-
-  - **Parameters:**
-    - `robots`: List of robots to be placed in the environment.
-    - `tasks`: List of tasks to be placed.
-    - `num_charging_stations`: Number of charging stations.
-    - `dimension`: Specifies whether the environment is 2D or 3D.
-  - **Returns:**
-    - `Environment`: The generated environment instance.
-
-- **`SimulationInterface`**: Defines the contract for any simulation implementation, managing simulation steps and agent actions.
+- **`Simulation`**: Defines the contract for any simulation implementation, managing simulation steps and agent actions.
 
 ```python
-class SimulationInterface(ABC):
+class Simulation(ABC):
     @abstractmethod
-    def simulate_world(self, world: 'WorldInterface', parameters: dict) -> 'WorldInterface':
-        pass
-
-    @abstractmethod
-    def simulate_task(self, robot: 'Robot', task: 'Task', function: callable) -> bool:
+    def sim(self, state: 'State', world: 'WorldInterface', first:bool) -> None:
         pass
 ```
 
 - **Methods:**
-  - `simulate(world: WorldInterface, parameters: dict) -> WorldInterface`: Executes a simulation step, taking in a `WorldInterface` instance and simulation parameters, and returns an updated `WorldInterface`.
-  - `simulate_task(robot: Robot, task: Task, function: callable) -> bool`: Simulates task execution using a given function.
+  - `sim(self, state: 'State', world: 'WorldInterface', first:bool) -> None`: Executes a simulation step, taking in a `WorldInterface` instance, state instance and if it is the first run, and returns nothing.
 
 ### **Concrete Classes**
 
@@ -100,51 +42,72 @@ The following classes implement the interfaces and represent specific system ele
 - **`Robot`**: Represents a robot.
 
   ```python
-  class Robot:
-      def __init__(self, id: int, position: tuple[int, int], battery: int):
-          self.id = id
-          self.position = position
-          self.battery = battery
-          self.assigned_task = None
-          self.state_robot = None
+  class Robot():
+    def __init__(self, id: int, speed: float, battery: float, position: Tuple[int,int]) -> None:
+        self.id = id
+        self.speed = speed
+        self.state = 'available'
+        self.battery = battery
+        self.task = None
+        self.station = None
+        self.position: Tuple[int, int] = position
+        self.next_available=0
+        self.actions: List[Tuple[str, object]] = []
   ```
 
   - **Attributes:**
     - `id`: Unique identifier.
+    - `speed`: Speed of the robot.
+    - `state`: Defines if the robot is busy, available, finished, executing, recharging or exhasusted.
     - `position`: Current position as a tuple (x, y).
     - `battery`: Battery level.
-    - `assigned_task`: Task currently assigned to the robot.
-    - `state_robot`: Defines if the robot is busy, free or exhasusted.
+    - `task`: Task currently assigned to the robot.
+    - `station`: Assignated station to recharge the robot.
+    - `next_available`: Used qhen it is executing to see when will be available-
+    - `actions`: Tuple of a string defining the action to do and the object (Task, Station, Robot, None) who is objective.
 
 - **`Task`**: Defines a task.
 
   ```python
   class Task:
-      def __init__(self, id: int, location: tuple[int, int,int], duration: int, number_of_robots:int):
-          self.id = id
-          self.location = location
-          self.duration = duration
-          self.state_task = priority
-          self.number_of_robots= number_of_robots
+    def __init__(self, id: int, position: Tuple[float, float], difficulty: float = 1.0,
+                 num_robots: int = 1, completion_function: Callable = None,
+                 time_deadline: float = 100.0, state: str= 'unassigned') -> None:
+        self.id = id
+        self.position = position
+        self.difficulty = difficulty
+        self.num_robots = num_robots
+        self.completion_function = completion_function or (lambda: np.random.rand() < 0.5)
+        self.state = state
+        self.assigned_robots = []
+        self.time_assigned  = 0.0
+        self.time_completed = 0.0
+        self.time_deadline  = time_deadline
   ```
 
   - **Attributes:**
     - `id`: Unique identifier.
-    - `location`: Position as a tuple (x, y).
-    - `duration`: Estimated duration of the task.
-    - `state_task`: Defines if the task is being handle or not or if it is waiting for more robots to come.
-    - `success_probability`: Optional probability of task completion.
-    - `number_of_robots`: Number of robots needed to complete the task.
+    - `position`: Position as a tuple (x, y).
+    - `difficulty`: Complexity of the task used to calculate the random duration of solving the task.
+    - `state`: Defines if the task is being handle or not or if it is waiting for more robots to come.
+    - `completion_function`: Optional probability or function wich defines the task completion.
+    - `num_robots`: Number of robots needed to complete the task.
+    - `assigned_robots`: List with the robots assigned to this task.
+    - `time_assigned`: Time where the task has been assigned.
+    - `time_completed`: Time where the task was completed.
+    - `time_deadline`: Deadline wich defines before what time should this task be solve.
 
 - **`State`**: Defines the state of the enviroment, managing information about agents, tasks, and system time.
 
   ```python
-  class State:
-    def __init__(self, id: int, time: float, task_states: dict[int, str], robot_states: dict[int, str]):
+  class State():
+    def __init__(self,id: int,robots: List[object],tasks: List[object],time: float,step: int,budget: float = 100.0):
         self.id = id
+        self.robots = robots
+        self.tasks = tasks
         self.time = time
-        self.task_states = task_states  # Mapping of task ID to task state
-        self.robot_states = robott_states  # Mapping of agent ID to agent state
+        self.step = step
+        self.budget = budget
 
   ```
 
@@ -152,28 +115,10 @@ The following classes implement the interfaces and represent specific system ele
 
     - `id`: Unique identifier.
     - `time`: The current time of the system.
-    - `task_states`: A dictionary where the key is the task ID and the value is the task state (e.g., 'assigned', 'waiting', etc.).
-    - `robot_states`: A dictionary where the key is the agent ID and the value is the agent state (e.g., 'free', 'busy', 'exhausted').
-
-- **`Solver`**:Implements the IS-MCTS algorithm for agent action planning.
-
-```python
-  class Solver:
-    def __init__(self, budget: float):
-        self.budget = budget
-        self.tree = None
-```
-
-- **Attributes:**
-
-  - `budget`: The computation budget (delta) for running IS-MCTS.
-  - `tree`: Placeholder for the decision tree structure used by the solver.
-
-- **Methods:**
-
-  - `run(tau, delta, world)`: Runs IS-MCTS with a computation budget `delta` on the state `world`.
-  - `updateRoot(agent_id, action, outcome)`: Updates the decision tree root for agent `agent_id` with the result of `action`.
-  - `getBestAction(agent_id, state) -> any`: Returns the best action for agent `agent_id` in the current state.
+    - `task`: A list wich contains the current tasks.
+    - `robots`: A list wich contains the current robots.
+    - `step`: Defines the time step between each run.
+    - `budget`: Defines the computational budget we have to run the algorithms.
 
 - **`World Class`** represents the environment where robots and tasks interact. It manages agents, tasks, and time progression.
 

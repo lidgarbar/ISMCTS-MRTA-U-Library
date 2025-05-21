@@ -42,6 +42,15 @@ class Task:
               f"State: {self.state} | Assigned Robots: {[robot.id for robot in self.assigned_robots]} | "
               f"Time Assigned: {self.time_assigned} | Time Completed: {self.time_completed} | "
               f"Deadline: {self.time_deadline}")
+    
+    def log_print(self) -> None:
+        """
+        Imprime un resumen legible del estado actual de la tarea.
+        """
+        return (f"\n\tTASK ID: {self.id} | Position: {self.position} | Difficulty: {self.difficulty} | "
+                f"\n\tState: {self.state} | Assigned Robots: {[robot.id for robot in self.assigned_robots]} | "
+                f"\n\tTime Assigned: {self.time_assigned} | Time Completed: {self.time_completed} | "
+                f"\n\tDeadline: {self.time_deadline}")
         
     def clone(self) -> 'Task':
         """
@@ -67,4 +76,4 @@ class Task:
         if self.state == 'failed':
             self.state = 'unassigned'
             self.time_assigned = 0.0
-            self.time_completed = 0.
+            self.time_completed = 0.0

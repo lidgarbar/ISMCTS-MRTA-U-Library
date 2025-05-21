@@ -3,9 +3,6 @@ from .task import Task
 from typing import List, Tuple, Any
 
 class Robot:
-    """
-    Clase que representa un robot en el entorno de simulación sin movimiento espacial.
-    """
     def __init__(self, id: int, speed: float, battery: float, position: Tuple[int,int]) -> None:
         self.id = id
         self.speed = speed
@@ -51,9 +48,11 @@ class Robot:
             consumo = base_cost * random_factor 
             self.available= state.time+consumo
             self.battery -= consumo
+            self.task.time_completed = state.time+consumo
             if self.battery < 0:
                 self.battery = 0
                 self.state='exhausted'
+                self.task.time_completed = 0
 
             self.state = 'executing'
 
