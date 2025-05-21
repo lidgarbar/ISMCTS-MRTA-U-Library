@@ -174,7 +174,7 @@ class Simulation(Simulation):
     # Idea suma ponderada entre dos factores hiperparametros (num robots no exhaustos (K1=0,6) y las tareas realizadas (K2=0,4))
     def calcular_recompensa(self, state: State, k1: float=0.3, k2 : float =0.7 ) -> float:
         completed_tasks = sum(1 for t in state.tasks if t.state == 'completed') # Numero de tareas completadas en el estado
-        finished_robots = sum(1 for t in state.robots if t.state == 'end')      # Numero de robots finalizados 
+        finished_robots = sum(1 for t in state.robots if t.state == 'finished')      # Numero de robots finalizados 
         first= completed_tasks / len(state.tasks)       # Tareas completadas entre las totales 
         second= finished_robots / len(state.robots)     # Robots finalizados entre los totales
         return k1 * first + k2 * second
