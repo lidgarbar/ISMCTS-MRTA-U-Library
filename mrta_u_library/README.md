@@ -2,8 +2,13 @@
 
 ## Prioridad tareas a realizar
 
+Cosas a realizar: algoritmos+tablita de metricas+meter k2 a recompensa( num_supervivientes/entre los totales)+ quitar budget y tareas (siempre finalicen)
+
 1. Aplicar los algoritmos.
-2. Comparar la ejecución con los de la implementación de Ignacio para ver que sale los mismos resultados.
+2. Añadir codigo para empezar las pruebas, experimentos (params) con las metricas obtenidas (num_tareas completadas, num_robots fin, num_robots exhaustos) tablita de metricas
+3. Meter un K2 a la función de recompensa
+4. Hacer que todos los robots finalicen.
+5. Comparar la ejecución con los de la implementación de Ignacio para ver que sale los mismos resultados.
 
 ## Tareas en paralelo
 

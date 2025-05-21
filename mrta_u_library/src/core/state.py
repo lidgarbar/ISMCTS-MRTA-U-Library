@@ -20,18 +20,18 @@ class State:
         Verifica si la simulación ha finalizado, ya sea por presupuesto,
         porque todas las tareas han sido completadas o todos los robots han finalizado o se han agotado.
         """
-        out_of_budget = self.budget <= 0
-        all_tasks_completed = all(task.state in ['completed', 'expired'] for task in self.tasks)
+        #out_of_budget = self.budget <= 0
+        #all_tasks_completed = all(task.state in ['completed', 'expired'] for task in self.tasks)
         all_robots_done = all(robot.state in ['finished', 'exhausted'] for robot in self.robots)
         #print(f"Budget: {self.budget} | Tasks Completed: {all_tasks_completed} | Robots Done: {all_robots_done}")
-        return out_of_budget or all_tasks_completed or all_robots_done
+        return  all_robots_done
 
     def finalizado(self):
         
         tareas_completadas=sum(1  for task in self.tasks if task.state == 'completed')
         tareas_caducadas= sum(1  for task in self.tasks if task.state == 'expired')
-        robots_finalizados=sum(1 for robot in self.robots  if robot.state == 'exhausted') 
-        robots_exaustos = sum(1 for robot in self.robots  if robot.state == 'finished')
+        robots_exaustos=sum(1 for robot in self.robots  if robot.state == 'exhausted') 
+        robots_finalizados = sum(1 for robot in self.robots  if robot.state == 'finished')
         if self.budget <= 0:
             causa= "Se acabo el budget"
         if all(task.state in ['completed', 'expired'] for task in self.tasks):

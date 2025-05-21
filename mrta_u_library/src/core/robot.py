@@ -85,32 +85,40 @@ class Robot:
         else:
             raise ValueError(f"Estado desconocido del robot: {self.state}")
 
-    def update_actions(self,  world: Any, tasks: List[Task], stations: List[Any]) -> None:
+    def update_actions(self,  state: Any, tasks: List[Task], stations: List[Any], battery_min: float=10) -> None:
         self.actions.clear()
+        tareas_to_do = [task for task in state.tasks if task.state not in ("completed", "expired")]
+
         
         if self.state != 'exhausted':
+           
+            
             if self.state == 'recharging':
                 self.actions.append(("recharge", self.station))
 
-            if self.state == 'busy':
+            elif self.state == 'busy':
                 if self.task:
                     self.actions.append(("complete_task", self.task))
 
-            if self.state == 'waiting':
+            elif self.state == 'waiting':
                 self.actions.append(("wait", self.task))
 
-            if self.state == 'available' and self.battery > 0 :
+            elif self.state == 'available' and self.battery > 0 :
                 for task in tasks:
                     if task.state == 'unassigned':
                         self.actions.append(("take_task", task))
-                if self.station is None and self.battery < 10:
+                if self.station is None and self.battery < battery_min:
                     for station in stations:
                         if station.state == 'available':
                             self.actions.append(("recharge_at", station))
-            if self.state == 'executing':
+            elif self.state == 'executing':
                 self.actions.append(("execute",self.task))
-            else:
+
+            # Si no hay tareas para realizar o se ha superado el budget finalizamos 
+            if len(tareas_to_do)==0 or state.budget<=0:
+                self.actions.clear()
                 self.actions.append(("end", self))
+            
 
     def execute(self, state, action: Tuple[str,object]):
         tipo_accion, objetivo = action

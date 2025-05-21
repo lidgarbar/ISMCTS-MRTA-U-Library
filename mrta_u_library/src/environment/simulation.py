@@ -171,9 +171,13 @@ class Simulation(Simulation):
 
         return current_node                                         # Devolvemos el nodo actual
 
-    def calcular_recompensa(self, state: State) -> float:
+    # Idea suma ponderada entre dos factores hiperparametros (num robots no exhaustos (K1=0,6) y las tareas realizadas (K2=0,4))
+    def calcular_recompensa(self, state: State, k1: float=0.3, k2 : float =0.7 ) -> float:
         completed_tasks = sum(1 for t in state.tasks if t.state == 'completed') # Numero de tareas completadas en el estado
-        return completed_tasks / len(state.tasks) if state.tasks else 0.0       # Tareas completadas entre las totales sino 0
+        finished_robots = sum(1 for t in state.robots if t.state == 'end')      # Numero de robots finalizados 
+        first= completed_tasks / len(state.tasks)       # Tareas completadas entre las totales 
+        second= finished_robots / len(state.robots)     # Robots finalizados entre los totales
+        return k1 * first + k2 * second
 
     def update_tree_backup(self, robot: Robot, reward: float):
         node = self.tree[robot.id]          # Escogemo el arbol del robot
@@ -197,9 +201,10 @@ class Simulation(Simulation):
                 robot.task = problem.assignment_policy(robot, simulated_state.tasks)    # Le asignamos una tarea con el assigment policy del problema
                 logging.debug(f"[Simulacion] Robot {robot.id} asignado a tarea {robot.task.id if robot.task else 'None'}")
 
-            #logging.debug(f"[Simulacion] Robot {robot.id} actualiza acciones estando {robot.state}. Estado tareas: {[task.state for task in simulated_state.tasks]}")
-            robot.update_actions(problem, simulated_state.tasks, problem.stations)  # Actualizamos sus acciones disponibles
-            logging.debug(f"[Simulacion] Acciones posibles del robot {robot.id}: {len(robot.actions)}")
+            #tareas_to_do = [task for task in simulated_state.tasks if task.state not in ("completed", "expired")]
+            #logging.debug(f"[Simulacion] Robot {robot.id} actualiza acciones estando {robot.state}. Tareas to do: {len(tareas_to_do)} Estado tareas: {[task.state for task in simulated_state.tasks]}")
+            robot.update_actions(simulated_state, simulated_state.tasks, problem.stations)  # Actualizamos sus acciones disponibles
+            logging.debug(f"[Simulacion] Acciones posibles del robot {robot.id}: {(robot.actions)}")
 
             if not robot.actions:   # Si no tiene acciones
                 logging.debug(f"[Simulacion] Robot {robot.id} sin acciones disponibles. Se marca como procesado.")

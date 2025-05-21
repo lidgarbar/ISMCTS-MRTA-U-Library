@@ -40,12 +40,15 @@ state = State(id=0, time=0, step=1, robots=robots, tasks=tasks)
 state_greedy= state.clone()
 world_greedy= world.clone()
 # Ejecutar la simulación IS-MCTS
+# TODO: Meter mas metricas
 def test_sim():
     sim = Simulation()
     sim.sim(state, world, first=True)
     #sim_greedy = Simulation_Greedy()
     #sim_greedy.sim(state_greedy,world_greedy)
 
+# TODO: Hacer una tabla con diferentes pruebas cambiando unicamente un param (por ej: dif tarea, num_rbots) para estudira
+# como afecta ese param a la ejecucion y probar con K1 y K2 del reward desde el 0,1 
 world_complicado=  World(num_robots=5, num_tasks=30,num_stations=2,grid_size=10,task_costs=3)
 
 tasks_complicado = world_complicado.get_all_tasks()
