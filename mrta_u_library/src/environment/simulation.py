@@ -89,7 +89,7 @@ class Simulation(Simulation):
             state.budget -= world.time_step
             state.id += 1
             logging.info(f"Estado actualizado:{state.log_print()}")
-        logging.info(f"Causa de finalizacion {state.finalizado()}")
+        logging.info(f"Causa de finalizacion ISMCTS {state.finalizado()}")
 
 
     def run(self, problem: World, budget: float, state: State, first: bool = True) -> State:
@@ -104,9 +104,8 @@ class Simulation(Simulation):
                 self.root_nodes[robot.id] = root # El nodo raíz con la clave del robot actual será el nodo crado 
 
 
-        self.ejecutar_tree_search(state, self.tree, problem, budget)  # Hacemos el tree search con los arboles 
+        reward=self.ejecutar_tree_search(state, self.tree, problem, budget)  # Hacemos el tree search con los arboles y calculamos recompensa
 
-        reward = self.calcular_recompensa(state)    # Calculamos la recompensa
         for robot in state.robots:                  # Para cada robot
             self.update_tree_backup(robot, reward)  # Le actualizamos la recompensa
 
@@ -128,7 +127,8 @@ class Simulation(Simulation):
             logging.debug(f"Nodo actual: {current_node.logger_print()}")
 
             selected_node = self.tree_policy(robot, current_node, state, problem, taken_tasks)  # Aplicamos el tree_policy al nodo seleccionado
-            self.default_policy(selected_node, state, problem)                      # Hacemos el default policy
+            reward=self.default_policy(selected_node, state, problem)                      # Hacemos el default policy
+        return reward
 
     def tree_policy(self, robot: Robot, current_node: TreeNode, state: State, problem: World, taken_tasks: set) -> TreeNode:
         """
@@ -172,12 +172,12 @@ class Simulation(Simulation):
         return current_node                                         # Devolvemos el nodo actual
 
     # Idea suma ponderada entre dos factores hiperparametros (num robots no exhaustos (K1=0,6) y las tareas realizadas (K2=0,4))
-    def calcular_recompensa(self, state: State, k1: float=0.3, k2 : float =0.7 ) -> float:
+    def calcular_recompensa(self, state: State, k1: float=1, k2 : float =0.0 ) -> float:
         completed_tasks = sum(1 for t in state.tasks if t.state == 'completed') # Numero de tareas completadas en el estado
         finished_robots = sum(1 for t in state.robots if t.state == 'finished')      # Numero de robots finalizados 
-        first= completed_tasks / len(state.tasks)       # Tareas completadas entre las totales 
-        second= finished_robots / len(state.robots)     # Robots finalizados entre los totales
-        return k1 * first + k2 * second
+        tasks= completed_tasks / len(state.tasks)       # Tareas completadas entre las totales 
+        robots= finished_robots / len(state.robots)     # Robots finalizados entre los totales
+        return k1 * tasks + k2 * robots
 
     def update_tree_backup(self, robot: Robot, reward: float):
         node = self.tree[robot.id]          # Escogemo el arbol del robot

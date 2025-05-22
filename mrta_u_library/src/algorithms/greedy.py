@@ -27,61 +27,71 @@ class Simulation_Greedy(Simulation):
         while not state.is_finished():
             logging.debug(f"Presupuesto actual: {state.budget} | Tiempo: {state.time}")
 
-            # Asignar tareas greedy
-            for robot in state.robots:
-                if robot.state == 'available' and robot.task is None:
-                    robot.update_actions(world, state.tasks, world.stations)
-                    best_action = self.greedy_policy(robot)
-                    if best_action:
-                        robot.task = best_action[1]
-                        logging.debug(f"Robot {robot.id} recibe tarea {robot.task.id} por greedy.")
+            # Fase de ejecución
+            for robot in state.robots:  # Para cada robot 
+                
+                selected_action = self.greedy_policy(robot)            # Cogemos como accion aquella que tiene en el nodo
+                logging.info(f"Robot {robot.id} - Accion seleccionada: {selected_action}")
+                if robot.state == 'available' and robot.task is None:   # Si esta disponible y no tiene una tarea asignada
+                    logging.debug(f"Robot {robot.id} disponible y sin tarea asignada.")
+                    
+                    
+                    if selected_action is not None:                     # Si la accion seleccionada no es None
+                        robot.task = selected_action[1]                 # Se la ponemos como tarea 
+                        logging.debug(f"Robot {robot.id} recibe tarea {robot.task.id}")
+                    else:
+                        logging.debug(f"Robot {robot.id} no tiene ninguna accion seleccionada.")
 
-            # Ejecutar acciones
-            for robot in state.robots:
-                if robot.task:
-                    robot.update_actions(world, state.tasks, world.stations)
-                    action = next((a for a in robot.actions if a[1] == robot.task), None)
-                    if action:
-                        robot.execute(state, action)
-                        if robot.is_busy():
-                            task = robot.task
-                            success = task.completion_function()
-                            task.update_state(success)
-                            if success:
-                                logging.debug(f"Robot {robot.id} completó la tarea {task.id}")
-                            else:
-                                logging.debug(f"Robot {robot.id} no pudo completar la tarea {task.id}")
-                            robot.finish_task(state)
-                            logging.debug(f"Robot {robot.id} - batería actual: {robot.battery:.2f}")
+                robot.update_actions(state, state.tasks, world.stations) # Actualizamos sus nuevas acciones disponibles
+                logging.debug(f"Robot {robot.id} - Acciones disponibles: {robot.actions}")
+                if selected_action != None:         # Si la accion no era None
+                    robot.execute(state,selected_action)  # La ejecuta
+                    if robot.is_busy():             # Si esta ocupado
+                        task = robot.task           # Decimos que la tarea es la del robot
+                        
+                        success = task.completion_function()    # Vemos si se completo la tarea
+                        task.update_state(success)              # Actualizamos el estado dependiendo del resultado
 
-            # Expirar tareas caducadas
-            for task in state.tasks:
-                if task.time_deadline < state.time and task.state != 'completed' and task.state != 'expired':
+                        if success:
+                            logging.debug(f"Robot {robot.id} completo la tarea {task.id}")
+                        else:
+                            logging.debug(f"Robot {robot.id} no pudo completar la tarea {task.id}")
+
+                        robot.finish_task(state)         # Le decimos al robot que finalice la taea
+                        logging.debug(f"Robot {robot.id} - bateria actual: {robot.battery:.2f}")
+                
+            
+            for task in state.tasks:    # Por cada tarea
+                if task.time_deadline < state.time and task.state!='completed' and task.state!='expired': # Si el tiempo para completarlo es menor al del mundo y no se completo o no expiro ya
                     logging.debug(f"La tarea {task.id} con deadline {task.time_deadline} caduco en el momento {state.time}")
-                    task.state = 'expired'
+                    task.state='expired'# La marcamos como caducada
 
             # Avanzar el estado
             state.time += world.time_step
             state.budget -= world.time_step
             state.id += 1
-            logging.info(f"Estado actualizado: {state.log_print()}")
+            logging.info(f"Estado actualizado:{state.log_print()}")
+        logging.info(f"Causa de finalizacion Greedy {state.finalizado()}")
 
-        logging.info(f"Causa de finalizacion greedy: {state.finalizado()}")
 
     def greedy_policy(self, robot: Robot):
         """
-        Selecciona la tarea más cercana (en distancia) de entre las disponibles.
+        Selecciona la tarea con la deadline más próxima entre las tareas posibles.
         """
-        valid_actions = [a for a in robot.actions if a[1].state == 'available']
-        # Selección Greedy: elegir la tarea con el time_deadline más cercano (más urgente)
-        if valid_actions[0][1] == 'end':
-            logging.debug(f"Robot {robot.id}finaliza")
-            return valid_actions[0]
-        logging.info(f"Acciones disponibles para el robot {robot.id}: {[a for a in valid_actions if a[0] !='end']}")
+        best_action = None
+        min_deadline = float('inf')
+        other_action=None
+        for action in robot.actions:
+            logging.debug(f"Robot {robot.id} - Accion: {action}")
+            task = action[1]
+            if action[0] != "take_task":
+                other_action=action
+
+            if action[0]=="take_task" and task.time_deadline < min_deadline and task.state == 'unassigned':
+                min_deadline = task.time_deadline
+                best_action = action
         
-        if not valid_actions:
-            return None
-        accion= min(valid_actions, key=lambda a: a[1].time_deadline)
-        logging.info(f"Accion seleccionada para el robot {robot.id}: {accion.id}")
-        return accion
+        
+        
+        return other_action if best_action is None else best_action
 
