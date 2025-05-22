@@ -90,7 +90,7 @@ class Robot:
         tareas_to_do = [task for task in state.tasks if task.state not in ("completed", "expired")]
 
         
-        if self.state != 'exhausted':
+        if self.state not in [ 'exhausted','finished'] :
            
             
             if self.state == 'recharging':
@@ -115,7 +115,7 @@ class Robot:
                 self.actions.append(("execute",self.task))
 
             # Si no hay tareas para realizar o se ha superado el budget finalizamos 
-            if len(tareas_to_do)==0 or state.budget<=0:
+            if (len(tareas_to_do)==0 or state.budget<=0 ):
                 self.actions.clear()
                 self.actions.append(("end", self))
             
