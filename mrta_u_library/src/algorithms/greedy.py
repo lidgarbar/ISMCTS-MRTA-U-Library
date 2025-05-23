@@ -38,7 +38,7 @@ class Simulation_Greedy(Simulation):
                     
                     if selected_action is not None:                     # Si la accion seleccionada no es None
                         robot.task = selected_action[1]                 # Se la ponemos como tarea 
-                        logging.debug(f"Robot {robot.id} recibe tarea {robot.task.id}")
+                        logging.info(f"Robot {robot.id} recibe tarea {robot.task.id}")
                     else:
                         logging.debug(f"Robot {robot.id} no tiene ninguna accion seleccionada.")
 
@@ -53,9 +53,9 @@ class Simulation_Greedy(Simulation):
                         task.update_state(success)              # Actualizamos el estado dependiendo del resultado
 
                         if success:
-                            logging.debug(f"Robot {robot.id} completo la tarea {task.id}")
+                            logging.info(f"Robot {robot.id} completo la tarea {task.id}")
                         else:
-                            logging.debug(f"Robot {robot.id} no pudo completar la tarea {task.id}")
+                            logging.info(f"Robot {robot.id} no pudo completar la tarea {task.id}")
 
                         robot.finish_task(state)         # Le decimos al robot que finalice la taea
                         logging.debug(f"Robot {robot.id} - bateria actual: {robot.battery:.2f}")
@@ -70,8 +70,8 @@ class Simulation_Greedy(Simulation):
             state.time += world.time_step
             state.budget -= world.time_step
             state.id += 1
-            logging.info(f"Estado actualizado:{state.log_print()}")
-        logging.info(f"Causa de finalizacion Greedy {state.finalizado()}")
+            logging.info(f"Estado Greedy actualizado:{state.log_print()}")
+        logging.info(f"Final Greedy {state.finalizado()}")
 
 
     def greedy_policy(self, robot: Robot):

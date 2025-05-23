@@ -89,7 +89,9 @@ class Simulation(Simulation):
             state.budget -= world.time_step
             state.id += 1
             logging.info(f"Estado actualizado:{state.log_print()}")
-        logging.info(f"Causa de finalizacion ISMCTS {state.finalizado()}")
+        logging.info(f"Final ISMCTS {state.finalizado()}")
+        for robot in state.robots:
+            logging.info(f"Robot {robot.id} - arbol finalizado: {self.root_nodes[robot.id].logger_print_full_tree()}")
 
 
     def run(self, problem: World, budget: float, state: State, first: bool = True) -> State:

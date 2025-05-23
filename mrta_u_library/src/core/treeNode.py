@@ -63,6 +63,15 @@ class TreeNode:
         Devuelve una representación en cadena del nodo para el registro.
         """
         return f"TreeNode(robot_id={self.robot_id}, action={self.action}, visits={self.visits}, value={self.value} children={len(self.children)})"
+    
+    def logger_print_full_tree(self, indent: int = 0) -> str:
+        """
+        Devuelve una representación en cadena de todo el árbol desde este nodo hacia abajo.
+        """
+        output = "  " * indent + self.logger_print() + "\n"
+        for action, child in self.children.items():
+            output += child.logger_print_full_tree(indent + 1)
+        return output
 
     def get_best_action(self):
         if not self.children:
