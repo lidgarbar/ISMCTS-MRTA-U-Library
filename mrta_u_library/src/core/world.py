@@ -12,7 +12,7 @@ class World(WorldInterface):
                  num_robots: int = 5, num_tasks: int = 10, num_stations: int = 2,
                  grid_size: tuple = (10, 10), task_completion: Union[Callable[[], bool], float] = 0.8,
                  task_costs: Union[float, Dict[int, float]] = 1.0, time_step: float = 1.0,
-                 assignment_policy: Callable = None, budget: float = 100.0) -> None:
+                 assignment_policy: Callable = None, budget: float = 100.0, k1: float = 1, k2:float=0) -> None:
         self.grid_size = np.array(grid_size, dtype=int)
         self.time_step = time_step
         self.num_robots = num_robots
@@ -20,6 +20,8 @@ class World(WorldInterface):
         self.num_stations = num_stations
         self.assignment_policy = assignment_policy or self.default_assignment_policy
         self.budget = budget
+        self.k1 = k1
+        self.k2 = k2
         # Define función de completado de tareas
         if isinstance(task_completion, float):
             self.task_completion_function = lambda: np.random.rand() < task_completion
@@ -61,7 +63,8 @@ class World(WorldInterface):
             step=time_step,
             budget=self.budget,
             tasks=self.tasks,
-            robots=self.robots
+            robots=self.robots,
+            stations=self.stations
         )
 
     def print(self) -> None:

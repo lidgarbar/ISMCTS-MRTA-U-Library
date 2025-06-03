@@ -9,15 +9,6 @@ from ..core.robot import Robot
 from ..core.task import Task
 from mrta_u_library.src.core.world import World
 
-# Configuración del logger
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(asctime)s [%(levelname)s] %(message)s',
-    handlers=[
-        logging.FileHandler("simulation_greedy.log", mode='w'),
-        logging.StreamHandler()
-    ]
-)
 
 class Simulation_Greedy(Simulation):
     def sim(self, state: State, world: World):
@@ -44,10 +35,10 @@ class Simulation_Greedy(Simulation):
 
                 robot.update_actions(state, state.tasks, world.stations) # Actualizamos sus nuevas acciones disponibles
                 logging.debug(f"Robot {robot.id} - Acciones disponibles: {robot.actions}")
-                if selected_action != None:         # Si la accion no era None
-                    robot.execute(state,selected_action)  # La ejecuta
-                    if robot.is_busy():             # Si esta ocupado
-                        task = robot.task           # Decimos que la tarea es la del robot
+                if selected_action != None:                 # Si la accion no era None
+                    robot.execute(state,selected_action)    # La ejecuta
+                    if robot.is_busy():                     # Si esta ocupado
+                        task = robot.task                   # Decimos que la tarea es la del robot
                         
                         success = task.completion_function()    # Vemos si se completo la tarea
                         task.update_state(success)              # Actualizamos el estado dependiendo del resultado

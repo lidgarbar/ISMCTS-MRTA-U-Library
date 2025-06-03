@@ -109,8 +109,7 @@ class Robot:
                         self.actions.append(("take_task", task))
                 if self.station is None and self.battery < battery_min:
                     for station in stations:
-                        if station.state == 'available':
-                            self.actions.append(("recharge_at", station))
+                        self.actions.append(("recharge_at", station))
             elif self.state == 'executing':
                 self.actions.append(("execute",self.task))
 
