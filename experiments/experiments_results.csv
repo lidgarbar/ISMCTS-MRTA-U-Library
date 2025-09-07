@@ -1,4 +1,0 @@
-experiment_id,algorithm,num_robots,num_tasks,task_difficulty,completed_tasks,expired_tasks,surviving_robots,exausted_robots,total_time
-20250602_230525_0,ISMCTS,4,20,4,14,6,4,0,0
-20250602_230525_0,Greedy,4,20,4,20,0,4,0,0
-20250602_230525_0,Random,4,20,4,12,8,4,0,0
