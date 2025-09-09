@@ -38,12 +38,12 @@ print("Tiempo actual:", world.get_time())
 
 # Crear estado inicial
 state = State(id=0, time=0, step=1, robots=robots, tasks=tasks)
+
 state_greedy = state.clone()
 world_greedy = world.clone()
+
 state_random = state.clone()
 world_random = world.clone()
-state_indiv = state.clone()
-world_indiv = world.clone()
 
 def test_sim():
     
@@ -59,7 +59,36 @@ def test_sim():
     sim_random.sim(state_random, world_random)
     
     
+# Escenario visualizacion arboles
+world_print = World(num_robots=2, num_tasks=3, num_stations=1, grid_size=10, task_costs=5)
+tasks_print = world_print.get_all_tasks()
+robots_print = world_print.get_all_agents()
+stations_print = world_print.get_all_stations()
+
+[robot.print() for robot in robots_print]
+[t.print() for t in tasks_print]
+print("Tiempo actual:", world_print.get_time())
+
+# Crear estado inicial
+state_print = State(id=0, time=0, step=1, robots=robots_print, tasks=tasks_print)
+state_greedy_print = state_print.clone()
+world_greedy_print = world_print.clone()
+state_random_print = state_print.clone()
+world_random_print = world_print.clone()
+
+def test_sim_print():
     
+    sim_print = Simulation_ISMCTS()
+    sim_print.sim(state_print, world_print, first=True, print_tree=True)
+
+    
+
+    sim_greedy_print = Simulation_Greedy()
+    sim_greedy_print.sim(state_greedy_print, world_greedy_print)
+    
+    sim_random_print = Simulation_Random()
+    sim_random_print.sim(state_random_print, world_random_print)
+        
 
 # Escenario complicado para pruebas
 world_complicado = World(num_robots=5, num_tasks=30, num_stations=2, grid_size=10, task_costs=5)
@@ -72,9 +101,6 @@ world_complicado_greedy = world_complicado.clone()
 
 state_complicado_random = state_complicado.clone()
 world_complicado_random = world_complicado.clone()
-
-state_complicado_indiv = state_complicado.clone()
-world_complicado_indiv = world_complicado.clone()
 
 def test_complicado():
     

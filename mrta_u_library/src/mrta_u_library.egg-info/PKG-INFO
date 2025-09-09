@@ -16,234 +16,245 @@ License-File: LICENSE
 
 ## Description
 
-This library provides a flexible, object-oriented implementation to solve the **Multi-Robot Task Allocation with Uncertainty (MRTA+U)** problem. It compares different task allocation algorithms, including **Greedy, Auction, and ISMCTS**, allowing performance evaluation in various environments.
+This library provides a flexible, object-oriented implementation to solve the **Multi-Robot Task Allocation with Uncertainty (MRTA+U)** problem. It implements and compares three task allocation algorithms:
 
-## Architecture
+- **Greedy** — simple rule-based assignment (nearest deadline).
+- **Random** — picks available actions uniformly at random.
+- **ISMCTS** — Information Set Monte Carlo Tree Search adapted for stochastic task outcomes.
 
-The library is designed with a modular structure based on interfaces to allow extensibility and adaptability to different scenarios.
+It is meant for experimentation, evaluation and comparison of algorithms in customizable worlds (tasks, robots, charging stations and deadlines).
 
-### **Interfaces**
+---
 
-The following interfaces define the general behavior of key components:
+## Project layout
 
-- **`Simulation`**: Defines the contract for any simulation implementation, managing simulation steps and agent actions.
+```
+mrta_u_library/
+  ├─ src/
+  │   ├─ mrta_u_library/
+  │   │   ├─ algorithms/        # Greedy, Random, ISMCTS, helpers & run_experiments
+  │   │   ├─ core/              # Task, Robot, State, World, Station, Node, interfaces
+  │   │   ├─ main.py            # CLI entry point (mrta-u)
+  │   │   └─ ...
+  ├─ experiments/               # experiment log files and experiments_results.xlsx
+  ├─ setup.py
+  ├─ requirements.txt
+  └─ README.md
+```
+
+---
+
+## Installation
+
+Recommended: create and activate a virtual environment.
+
+Install the package in editable mode (so you can modify source code and re-run without reinstalling):
+
+```bash
+pip install -e .
+```
+
+Notes:
+
+- `setup.py` exposes a console script `mrta-u` (entry point `mrta_u_library.main:main`).
+- If you have import errors like `ModuleNotFoundError: No module named 'mrta_u_library.src'` ensure you run the command from the repository root and that `pip install -e .` completed successfully.
+
+---
+
+## Requirements
+
+Minimum key dependencies (also in `requirements.txt`):
+
+```
+pandas>=2.0.0
+openpyxl>=3.1.0
+```
+
+(See `requirements.txt` for the full list.)
+
+---
+
+## Interfaces (short)
+
+The codebase is interface-driven. The most important interfaces are:
+
+### `Simulation`
 
 ```python
 class Simulation(ABC):
     @abstractmethod
-    def sim(self, state: 'State', world: 'WorldInterface', first:bool) -> None:
-        pass
+    def sim(self, state: 'State', world: 'WorldInterface', first: bool = True) -> None:
+        """
+        :param state: State object to be simulated/advanced
+        :param world: World/Environment instance (WorldInterface)
+        :param first: If True, perform any first-run initialization (e.g. create trees)
+        :returns: None
+        """
 ```
 
-- **Methods:**
-  - `sim(self, state: 'State', world: 'WorldInterface', first:bool) -> None`: Executes a simulation step, taking in a `WorldInterface` instance, state instance and if it is the first run, and returns nothing.
-
-### **Concrete Classes**
-
-The following classes implement the interfaces and represent specific system elements:
-
-- **`Robot`**: Represents a robot.
-
-  ```python
-  class Robot():
-    def __init__(self, id: int, speed: float, battery: float, position: Tuple[int,int]) -> None:
-        self.id = id
-        self.speed = speed
-        self.state = 'available'
-        self.battery = battery
-        self.task = None
-        self.station = None
-        self.position: Tuple[int, int] = position
-        self.next_available=0
-        self.actions: List[Tuple[str, object]] = []
-  ```
-
-  - **Attributes:**
-    - `id`: Unique identifier.
-    - `speed`: Speed of the robot.
-    - `state`: Defines if the robot is busy, available, finished, executing, recharging or exhasusted.
-    - `position`: Current position as a tuple (x, y).
-    - `battery`: Battery level.
-    - `task`: Task currently assigned to the robot.
-    - `station`: Assignated station to recharge the robot.
-    - `next_available`: Used qhen it is executing to see when will be available-
-    - `actions`: Tuple of a string defining the action to do and the object (Task, Station, Robot, None) who is objective.
-
-- **`Task`**: Defines a task.
-
-  ```python
-  class Task:
-    def __init__(self, id: int, position: Tuple[float, float], difficulty: float = 1.0,
-                 num_robots: int = 1, completion_function: Callable = None,
-                 time_deadline: float = 100.0, state: str= 'unassigned') -> None:
-        self.id = id
-        self.position = position
-        self.difficulty = difficulty
-        self.num_robots = num_robots
-        self.completion_function = completion_function or (lambda: np.random.rand() < 0.5)
-        self.state = state
-        self.assigned_robots = []
-        self.time_assigned  = 0.0
-        self.time_completed = 0.0
-        self.time_deadline  = time_deadline
-  ```
-
-  - **Attributes:**
-    - `id`: Unique identifier.
-    - `position`: Position as a tuple (x, y).
-    - `difficulty`: Complexity of the task used to calculate the random duration of solving the task.
-    - `state`: Defines if the task is being handle or not or if it is waiting for more robots to come.
-    - `completion_function`: Optional probability or function wich defines the task completion.
-    - `num_robots`: Number of robots needed to complete the task.
-    - `assigned_robots`: List with the robots assigned to this task.
-    - `time_assigned`: Time where the task has been assigned.
-    - `time_completed`: Time where the task was completed.
-    - `time_deadline`: Deadline wich defines before what time should this task be solve.
-
-- **`State`**: Defines the state of the enviroment, managing information about agents, tasks, and system time.
-
-  ```python
-  class State():
-    def __init__(self,id: int,robots: List[object],tasks: List[object],time: float,step: int,budget: float = 100.0):
-        self.id = id
-        self.robots = robots
-        self.tasks = tasks
-        self.time = time
-        self.step = step
-        self.budget = budget
-
-  ```
-
-  - **Attributes:**
-
-    - `id`: Unique identifier.
-    - `time`: The current time of the system.
-    - `task`: A list wich contains the current tasks.
-    - `robots`: A list wich contains the current robots.
-    - `step`: Defines the time step between each run.
-    - `budget`: Defines the computational budget we have to run the algorithms.
-
-- **`World Class`** represents the environment where robots and tasks interact. It manages agents, tasks, and time progression.
-
-  ```python
-  class World(ABC):
-    def __init__(self, agents: list, tasks: list, environment: dict):
-        self.agents = agents
-        self.tasks = tasks
-        self.environment = environment
-        self.state = State(
-            id=0,
-            time=0,
-            task_states={task.id: 'waiting' for task in tasks},
-            robot_states={agent.id: 'free' for agent in agents}
-        )
-
-    def get_time(self) -> float:
-        return self.state.get_time()
-
-    def is_task_assigned(self, task_id: int) -> bool:
-        return self.state.is_task_assigned(task_id)
-
-    def get_task_state(self, task_id: int) -> dict:
-        return self.state.get_task_state(task_id)
-
-    def is_agent_busy(self, agent_id: int) -> bool:
-        return self.state.is_agent_busy(agent_id)
-
-    def get_agent_state(self, agent_id: int) -> dict:
-        return self.state.get_agent_state(agent_id)
-
-    @abstractmethod
-    def command(self, agent_id: int, action: any):
-        pass
-
-    @abstractmethod
-    def get_budget(self) -> float:
-        pass
-
-    @abstractmethod
-    def get_all_agents(self) -> list:
-        pass
-
-    @abstractmethod
-    def get_all_tasks(self) -> list:
-        pass
-
-  ```
-
-  - **Attributes:**
-
-    - `agents`: List of robots.
-    - `tasks`: List of tasks.
-    - `environment`: Dictionary containing environment properties.
-    - `state`: Instance of `State` class used to manage simulation time, task states, and robot states.
-
-  - **Methods:**
-    - `get_time() -> float`: Returns the current simulation time.
-    - `is_task_assigned(task_id: int) -> bool`: Checks if a task is assigned.
-    - `get_task_state(task_id: int) -> dict`: Retrieves the task's state.
-    - `is_agent_busy(agent_id: int) -> bool`: Checks if an agent is busy.
-    - `get_agent_state(agent_id: int) -> dict`: Retrieves the agent's state.
-    - `command(agent_id: int, action: any)`: Executes an action for an agent.
-    - `get_budget() -> float`: Returns the current budget of the world.
-    - `get_all_agents() -> list`: Retrieves the list of all agents in the world.
-    - `get_all_tasks() -> list`: Retrieves the list of all tasks in the world.
-
-- **`Simulation Class`**: Responsible for running the simulation by updating agent states and executing actions.
-
-  ```python
-  class Simulation:
-      def __init__(self, world: World):
-          self.world = world  # Reference to the world instance
-
-      def run(self, max_steps: int):
-          pass
-
-      def step(self):
-        pass
-
-      def get_available_actions(self, agent_id: int) -> list:
-        pass
-
-      def select_action(self, actions: list):
-        pass
-  ```
-
-- **Methods:**
-
-  - `run(max_steps: int)`: Runs the simulation for `max_steps` steps.
-  - `step()`: Executes one step in the simulation, updating agent states.
-  - `get_available_actions(agent_id: int) -> list`: Returns available actions for agent `agent_id`.
-  - `select_action(actions: list)`: Selects an action using a default policy (random selection).
-
-- **`Log Class`**: Recording simulation events with timestamps and relevant details.
+### `WorldInterface`
 
 ```python
-class Log:
-    def __init__(self):
-        self.events = []
-
-    def add_event(self, timestamp: float, event_type: str, details: dict):
-        self.events.append({
-            "timestamp": timestamp,
-            "event_type": event_type,
-            "details": details
-        })
-
-    def get_events(self) -> list:
-        return self.events
-
-    def clear(self):
-        self.events = []
+class WorldInterface(ABC):
+    @abstractmethod
+    def get_time(self) -> float: ...
+    @abstractmethod
+    def get_all_agents(self): ...
+    @abstractmethod
+    def get_all_tasks(self): ...
+    # plus clone(), default_assignment_policy, etc.
 ```
 
-- **Methods:**
-  - `add_event(timestamp: float, event_type: str, details: dict)`: Adds an event to the log.
-  - `get_events() -> list`: Retrieves the list of logged events.
-  - `clear()`: Clears the log.
+### `StationInterface`, `MovementStrategy`, etc.
 
-### **Implemented Algorithms**
+Interfaces are used to decouple concrete implementations (World, Station) from algorithms and simulation logic.
 
-- **`GreedyAlgorithm`**: Assigns tasks based on simple criteria like distance or priority.
-- **`AuctionAlgorithm`**: Implements an auction where robots bid for tasks.
-- **`ISMCTSAlgorithm`**: Uses the Monte Carlo Tree Search algorithm to evaluate decisions under uncertainty.
+---
+
+## Core data classes (short)
+
+### `Robot`
+
+- `id`, `speed`, `position`, `battery`, `state`, `task`, `station`, `next_available`, `actions`
+- Methods:
+
+  - `update_availability(state)` — perform transitions when `next_available <= state.time` (finish tasks, recharge).
+  - `update_actions(state, tasks, stations)` — populate `self.actions`.
+  - `execute(state, action)` — simulates the effect of a single action on the provided `state` (returns `(outcome, new_state)`).
+
+### `Task`
+
+- `id`, `position`, `difficulty`, `num_robots`, `completion_function`, `time_deadline`, `state`, `assigned_robots`, `time_assigned`, `time_completed`
+- Methods:
+
+  - `update_state(success, time=None)` — set `completed` or reset to unassigned
+  - `update(state)` — check deadlines and expire tasks when needed
+
+### `State`
+
+- `id`, `time`, `step`, `budget`, `tasks`, `robots`, `stations`
+- Methods:
+
+  - `is_finished()` — returns whether simulation is finished
+  - `log_print()` — human readable summary for logging
+  - `clone()` — deep-copy (used by ISMCTS rollouts)
+
+### `World`
+
+- generator + helper methods, `state` and `clone()`. Provides `time_step`, random initial positions, and `task_completion_function` configuration.
+
+---
+
+## Algorithms implemented
+
+- `Simulation_Greedy` (algorithms/greedy.py): select `take_task` with nearest deadline (or fallback action).
+- `Simulation_Random` (algorithms/random.py): uniform random policy (prioritizes unassigned `take_task`).
+- `Simulation_ISMCTS` (algorithms/ismcts.py): IS-MCTS with:
+
+  - `tree_policy` (selection + expansion + partial simulation),
+  - `default_policy` (rollout until terminal, avoids repeated `end`),
+  - `backup` (propagate collaborative reward).
+
+- Each algorithm logs its progress (INFO for high-level, DEBUG for internals).
+
+---
+
+## Logging format & metrics extraction
+
+Logs produced by the simulation follow a consistent structure. Key lines parsed by `run_experiments.py`:
+
+- State update line (example):
+
+```
+INFO ... State updated Greedy: STATE ID: 37 | Time: 37.0 | Step: 1 | Budget: 63.0  Robots: [...] Tasks: [...]
+```
+
+- Final line (example):
+
+```
+INFO ... Final Greedy No robots available: robots finished = 0, robots exhausted = 5, tasks completed = 17, tasks expired = 1
+```
+
+`run_experiments.py` parses logs to extract per-algorithm metrics:
+
+- `completed_tasks`, `expired_tasks`, `surviving_robots` (finished), `exausted_robots` (exhausted), `simulated_time`, `unassigned_tasks`.
+
+**Important**: the parser depends on the exact phrases and numeric formats above. If you change log messages, update the parser regexes accordingly.
+
+---
+
+## Running batch experiments
+
+Main experiment runner: `src/mrta_u_library/algorithms/run_experiments.py` (exposed via CLI `mrta-u`).
+
+Example usage (from project root, after `pip install -e .`):
+
+```bash
+# run 3 experiments with 5 robots, 30 tasks and task difficulty 10, overwrite existing Excel
+mrta-u --robots 5 --tasks 30 --difficulty 10 --runs 3 --overwrite
+```
+
+What it does:
+
+- For each experiment it launches the three algorithms (ISMCTS, Greedy, Random).
+- Writes one log file per experiment into `experiments/experiment_<timestamp>_<i>.log`.
+- Aggregates the parsed metrics into `experiments/experiments_results.xlsx`.
+
+Notes:
+
+- If the Excel file does not exist, `run_experiments.py` creates it. Make sure `experiments/` exists and is writable.
+- If you see `FileNotFoundError` when appending to Excel, ensure the first creation step completed and the path is correct.
+
+---
+
+## Troubleshooting / Common pitfalls
+
+- **`ModuleNotFoundError` / wrong imports**:
+
+  - Make sure you run `pip install -e .` from repository root.
+  - Ensure `src/` layout is correct and `setup.py` includes `packages=find_packages(where=".", include=["mrta_u_library", "mrta_u_library.*"])`.
+  - Use absolute imports from `mrta_u_library.*` inside package modules (avoid `mrta_u_library.src.*` or bare `core.*`).
+
+- **Excel write errors**:
+
+  - If the file does not exist and code tries to open in append mode, ensure your run code creates the file first or open with `mode='w'` for the first run.
+
+- **Log parsing**:
+
+  - The parser relies on specific phrases: `State updated`, `Final Greedy/Random/ISMCTS`, and exact metrics phrasing. If you customize log messages, update parser regexes.
+
+---
+
+## Tests
+
+Run tests with pytest (from project root):
+
+```bash
+pytest -q
+```
+
+If you get import-related errors in tests, check package installation and `PYTHONPATH`. Preferred approach is `pip install -e .` before running tests.
+
+---
+
+## Contributing
+
+- Add new algorithms in `src/mrta_u_library/algorithms`.
+- Implements new world variants under `src/mrta_u_library/core/world.py` or new classes in `core/`.
+- Keep `Simulation` API compatible (`sim(state, world, first)`).
+- Add proper logging (INFO for high-level events, DEBUG for internals). Avoid non-ASCII special characters in debug logs (use ASCII-only messages) because logs are parsed.
+
+---
+
+## Future works
+
+- Add new algorithm using the base of ISMCTS in `src/mrta_u_library/algorithms`.
+- Implement tasks that needs more than one robot.
+- Implement recharge function with the stations, right now it is not fully implemented.
+- Implement movement strategy for the robots, right now we do not take that into account.
+
+---
+
+## License
+
+This project is MIT licensed — see `LICENSE`.

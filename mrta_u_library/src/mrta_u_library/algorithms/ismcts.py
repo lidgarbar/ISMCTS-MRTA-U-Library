@@ -11,13 +11,14 @@ from ..core.world import World
 from ..core.node import Node
 
 class Simulation_ISMCTS(SimulationInterface):
-    def sim(self, state: State, world: World, first: bool = True):
+    def sim(self, state: State, world: World, first: bool = True, print_tree=False):
         """
         Simulates the ISMCTS starting with an initial state and world.
 
         :param state: Current simulation State object containing tasks and robots.
         :param world: World object with environment configuration (stations, time_step, budget, etc).
         :param first: Boolean used for the creation of the tree search for every agent in the simulation.
+        :param print_tree: Boolean used for printing the final trees.
         :return: None
         """  
         logging.info("ISMCTS MAIN: Starting simulation ISMCTS.")
@@ -37,7 +38,6 @@ class Simulation_ISMCTS(SimulationInterface):
             # Fase de ejecución
             for robot in state.robots:              # Para cada robot 
                 robot.update_availability(state)    # Actualizamos su disponibilidad, revisamos si está available y hacemos ejecucion de tareas
-                
                 
 
                 if robot.state == 'available':                                      # Si el robot pasa a estar available 
@@ -62,12 +62,13 @@ class Simulation_ISMCTS(SimulationInterface):
 
             # Avanzamos el tiempo del estado con un paso de simulacion
             state.time += world.time_step   
-            state.budget -= world.time_step
             state.id += 1
             logging.info(f"State updated ISMCTS:{state.log_print()}")
         logging.info(f"ISMCTS MAIN: Final ISMCTS {state.finalizado()}")
-        for robot in state.robots:
-            logging.debug(f"ISMCTS MAIN: Robot {robot.id} - finish tree: {self.tree[robot.id].logger_print_full_tree()}")
+
+        if print_tree:
+            for robot in state.robots:
+                logging.info(f"ISMCTS MAIN: Robot {robot.id} - finish tree: {self.tree[robot.id].logger_print_full_tree()}")
 
 
     def run(self, world: World, budget: float, state: State, first: bool = True) -> State:
@@ -78,6 +79,7 @@ class Simulation_ISMCTS(SimulationInterface):
         :param budget: Float indicating the number of steps allowed to run the algorithm.
         :param state: Current State object to run ISMCTS on.
         :param first: Boolean used for creating the tree search for every agent in the first iteration.
+        
         :return: The updated State object after running ISMCTS.
         """ 
         logging.debug("ISMCTS RUN: Executing tree search for all the robots.")
@@ -105,6 +107,8 @@ class Simulation_ISMCTS(SimulationInterface):
                 self.backup(leaf_node, root_node, recompensa)
 
             budget -= 1
+
+        return state
 
     def _advance_to_next_event(self, state):
         """
@@ -143,163 +147,130 @@ class Simulation_ISMCTS(SimulationInterface):
         """
         ISMCTS tree policy: selects and expands nodes following UCT until a leaf is reached.
 
-        :param state: Current State object to simulate.
-        :param tree: Dictionary mapping robot IDs to their root nodes.
-        :param world: World object with environment configuration.
-        :param budget: Current simulation budget.
-        :param k: Exploration parameter for UCT.
-        :param max_children: Optional limit on number of children nodes to expand.
-        :return: Tuple (V, state) where V is a dictionary of updated leaf nodes and state is the terminal State reached.
+        Ahora usa robot.id como clave en V y en S para evitar problemas si los ids
+        no coinciden con los índices en state.robots.
         """
-        S = set()                           # robots procesados
-        n = len(state.robots)
-        V = {i: tree[i] for i in range(n)}
-        logging.debug("ISMCTS TREE_POLICY: Starting tree policy")
+        # Preparar mapeos por id
+        robots_by_id = {r.id: r for r in state.robots}
+        robot_ids = [r.id for r in state.robots]
 
-        while not state.is_finished() and len(S) < n:
-            i = min((j for j in range(n) if j not in S),
-                    key=lambda j: state.robots[j].next_time_available())
+        S = set()                           # robots procesados (por id)
+        V = {rid: tree[rid] for rid in robot_ids}
+        logging.debug("ISMCTS TREE_POLICY: Starting tree policy (id-based)")
 
-            robot = state.robots[i]
+        while not state.is_finished() and len(S) < len(robot_ids):
+            # elegir el robot (por id) con menor next_time_available entre los no procesados
+            candidates = (rid for rid in robot_ids if rid not in S)
+            i = min(candidates, key=lambda rid: robots_by_id[rid].next_time_available())
+
+            robot = robots_by_id[i]
             vi = V[i]
-            logging.debug(f"ISMCTS TREE_POLICY: selected robot {i} | vi level={getattr(vi,'level',None)}")
+            logging.debug(f"ISMCTS TREE_POLICY: selected robot id={i} | vi level={getattr(vi,'level',None)}")
 
             # actualizar estado y acciones iniciales
             robot.update_availability(state)
             robot.update_actions(state, state.tasks, state.stations)
             available_actions = robot.actions
 
-            # si no hay acciones desde el inicio, marcar y seguir con el siguiente robot
             if not available_actions:
                 S.add(i)
-                logging.debug(f"ISMCTS TREE_POLICY: robot {i} without actions -> getting added to S")
+                logging.debug(f"ISMCTS TREE_POLICY: robot {i} without actions -> added to S")
                 continue
 
-            # Bucle interno: repetimos hasta que no queden acciones, best_child devuelva None, o termine el estado
-            while not state.is_finished():
-                unexplored_actions = vi.get_unexplored_actions(state, available_actions)
-                logging.debug(f"ISMCTS TREE_POLICY: robot {i} unexplored_actions={[ (a[0], getattr(a[1],'id',a[1])) for a in unexplored_actions ]}")
+            
+                
+            unexplored_actions = vi.get_unexplored_actions(state, available_actions)
+            logging.debug(f"ISMCTS TREE_POLICY: robot {i} unexplored_actions={[ (a[0], getattr(a[1],'id',a[1])) for a in unexplored_actions ]}")
 
-                if unexplored_actions:
-                    # expansión: tomar una acción no-explorada al azar
-                    a = random.choice(unexplored_actions)
-                    new_action_node = Node(
-                        robot_id=i,
-                        parent=vi,
-                        action=a,
-                        node_type="action",
-                        level=vi.level + 1
-                    )
-                    vi.add_child(a, new_action_node)
-                    logging.debug(f"ISMCTS TREE_POLICY: robot {i} expand action {a} under vi.level={vi.level}")
+            if unexplored_actions:
+                # expansión: escoger acción no-explorada
+                a = random.choice(unexplored_actions)
+                new_action_node = Node(robot_id=i, parent=vi, action=a, node_type="action", level=vi.level + 1)
+                vi.add_child(a, new_action_node)
+                logging.debug(f"ISMCTS TREE_POLICY: robot {i} expand action {a} under vi.level={vi.level}")
 
-                    # simular acción y avanzar tiempo
-                    outcome, state = robot.execute(state, a)
-                    logging.debug(f"ISMCTS TREE_POLICY: robot {i} simulate action {a} -> outcome={outcome}")
-                    self._advance_to_next_event(state)
+                # simular y avanzar tiempo
+                outcome, state = robot.execute(state, a)
+                self._advance_to_next_event(state)
 
-                    # crear chance node y añadir hijos acción disponibles tras el outcome
-                    chance_node = Node(
-                        robot_id=i,
-                        parent=new_action_node,
-                        outcome=outcome,
-                        node_type="chance",
-                        level=new_action_node.level + 1
-                    )
-                    new_action_node.add_child(outcome, chance_node)
+                # crear chance node y enlazarlo
+                chance_node = Node(robot_id=i, parent=new_action_node, outcome=outcome, node_type="chance", level=new_action_node.level + 1)
+                new_action_node.add_child(outcome, chance_node)
 
-                    robot = state.robots[i]
-                    robot.update_availability(state)
-                    robot.update_actions(state, state.tasks, state.stations)
-                    next_actions = robot.actions
+                # avanzar vi a la hoja alcanzada
+                vi = chance_node
+                
 
-                    if max_children is None:
-                        to_add = next_actions.copy()
-                    else:
-                        to_add = next_actions[:max_children]
+            else:
+                # selección UCT
+                selected_action = vi.best_child(available_actions, exploration_param=k)
+                logging.debug(f"ISMCTS TREE_POLICY: robot {i} best_child selected = {selected_action}")
 
-                    for na in to_add:
-                        if chance_node.get_child_with_action(na) is not None:
-                            continue
-                        child_action_node = Node(
-                            robot_id=i,
-                            parent=chance_node,
-                            action=na,
-                            node_type="action",
-                            level=chance_node.level + 1
-                        )
-                        chance_node.add_child(na, child_action_node)
-                        logging.debug(f"ISMCTS TREE_POLICY: created child action {na} under chance (robot {i})")
-
-                    vi = chance_node
-
-                else:
-                    # selección UCT cuando no hay acciones no-exploradas
-                    selected_action = vi.best_child(available_actions, exploration_param=k)
-                    logging.debug(f"ISMCTS TREE_POLICY: robot {i} best_child selected = {selected_action}")
-
-                    if selected_action is None:
-                        logging.debug(f"ISMCTS TREE_POLICY: robot {i} best_child is None -> end secuence")
-                        break  # salir del bucle interno
-
-                    # actualizar available_count (equivalente a incrementar n'(c) para los hijos relevantes)
-                    for cnode in vi.get_children_for_state(state):
-                        cnode.available_count = getattr(cnode, "available_count", 0) + 1
-
-                    selected_child = vi.get_child_with_action(selected_action)
-                    if selected_child is None:
-                        selected_child = Node(robot_id=i, parent=vi, action=selected_action, node_type="action", level=vi.level + 1)
-                        vi.add_child(selected_action, selected_child)
-
-                    outcome, state = robot.execute(state, selected_action)
-                    logging.debug(f"ISMCTS TREE_POLICY: robot {i} simulate selected_action {selected_action} -> outcome={outcome}")
-                    self._advance_to_next_event(state)
-
-                    if not selected_child.has_child_with_outcome(outcome):
-                        new_chance = Node(robot_id=i, parent=selected_child, outcome=outcome, node_type="chance", level=selected_child.level + 1)
-                        selected_child.add_child(outcome, new_chance)
-
-                    chance_node = selected_child.get_child_with_outcome(outcome)
-
-                    # añadir las próximas acciones como hijos de la chance node
-                    robot = state.robots[i]
-                    robot.update_availability(state)
-                    robot.update_actions(state, state.tasks, state.stations)
-                    next_actions = robot.actions
-
-                    if max_children is None:
-                        to_add = next_actions.copy()
-                    else:
-                        to_add = next_actions[:max_children]
-
-                    for na in to_add:
-                        if chance_node.get_child_with_action(na) is not None:
-                            continue
-                        child_action_node = Node(robot_id=i, parent=chance_node, action=na, node_type="action", level=chance_node.level + 1)
-                        chance_node.add_child(na, child_action_node)
-                        logging.debug(f"ISMCTS TREE_POLICY: created child action {na} under chance (robot {i}) [best_child case]")
-
-                    vi = chance_node
-
-                # recalc acciones para la condición del while
-                robot = state.robots[i]
-                robot.update_availability(state)
-                robot.update_actions(state, state.tasks, state.stations)
-                available_actions = robot.actions
-
-                if not available_actions:
-                    S.add(i)
-                    logging.debug(f"ISMCTS TREE_POLICY: after outcome robot {i} without actions -> added to S and break loop")
+                if selected_action is None:
+                    logging.debug(f"ISMCTS TREE_POLICY: robot {i} best_child is None -> break")
                     break
 
-            # aseguramos que, pase lo que pase, el robot queda marcado como procesado UNA sola vez
-            S.add(i)
+                for cnode in vi.get_children_for_state(state):
+                    cnode.available_count = getattr(cnode, "available_count", 0) + 1
 
+                selected_child = vi.get_child_with_action(selected_action)
+                if selected_child is None:
+                    selected_child = Node(robot_id=i, parent=vi, action=selected_action, node_type="action", level=vi.level + 1)
+                    vi.add_child(selected_action, selected_child)
+
+                outcome, state = robot.execute(state, selected_action)
+                self._advance_to_next_event(state)
+
+                if not selected_child.has_child_with_outcome(outcome):
+                    new_chance = Node(robot_id=i, parent=selected_child, outcome=outcome, node_type="chance", level=selected_child.level + 1)
+                    selected_child.add_child(outcome, new_chance)
+
+                chance_node = selected_child.get_child_with_outcome(outcome)
+                vi = chance_node
+
+                # marcar procesado
+                S.add(i)
+                
+
+            # BLOQUE: añadir próximas acciones como hijos de la hoja (vi)
+            robot = robots_by_id[i]
+            robot.update_availability(state)
+            robot.update_actions(state, state.tasks, state.stations)
+            next_actions = robot.actions
+
+            if max_children is None:
+                to_add = next_actions.copy()
+            else:
+                to_add = next_actions[:max_children]
+
+            for na in to_add:
+                if vi.get_child_with_action(na) is not None:
+                    continue
+                child_action_node = Node(robot_id=i, parent=vi, action=na, node_type="action", level=vi.level + 1)
+                vi.add_child(na, child_action_node)
+                logging.debug(f"ISMCTS TREE_POLICY: created child action {na} under leaf vi (robot {i})")
+
+            # recalcular acciones
+            robot = robots_by_id[i]
+            robot.update_availability(state)
+            robot.update_actions(state, state.tasks, state.stations)
+            available_actions = robot.actions
+
+            if not available_actions:
+                S.add(i)
+                logging.debug(f"ISMCTS TREE_POLICY: after outcome robot {i} without actions -> added to S and break")
+                break
+                
+            # guardar la hoja real alcanzada (vi)
             V[i] = vi
-            logging.debug(f"ISMCTS TREE_POLICY: robot {i} end iteration | new vi level={vi.level} | S={S}")
+            logging.debug(f"ISMCTS TREE_POLICY: robot {i} end iteration | vi level={vi.level} | S={S}")
+
 
         logging.debug("TREE_POLICY: ended")
+        # debug extra: qué leafs vamos a usar en backup
+        logging.debug(f"TREE_POLICY: returning leaf set {[ (rid, getattr(node,'level',None)) for rid,node in V.items() ]}")
         return V, state
+
 
 
 
@@ -323,7 +294,6 @@ class Simulation_ISMCTS(SimulationInterface):
 
     def backup(self, v: Node, v0: Node, r: float):
         """
-        Algorithm 5: Backup. 
         Propagates reward r from node v up to node v0 (inclusive), updating visits and values.
 
         :param v: The leaf Node reached in the simulation.
@@ -347,7 +317,7 @@ class Simulation_ISMCTS(SimulationInterface):
     
     def default_policy(self, world, s):
         """
-        ISMCTS default policy (rollout). Runs a random simulation until a terminal state is reached
+        Rollout. Runs a random simulation until a terminal state is reached
         and computes the reward.
 
         :param world: World object with environment configuration.
@@ -372,7 +342,7 @@ class Simulation_ISMCTS(SimulationInterface):
             i = min(candidates, key=lambda j: copy_state.robots[j].next_time_available())
             robot = copy_state.robots[i]
 
-            # --- FORZAR actualización de disponibilidad en la copia (crucial)
+            # --- FORZAR actualización de disponibilidad en la copia 
             robot.update_availability(copy_state)
 
             # actualizar acciones disponibles en la copia
@@ -402,26 +372,17 @@ class Simulation_ISMCTS(SimulationInterface):
                 logging.debug(F"ISMCTS DEFAULT_POLICY: Robot {i} without actions. Added to S.")
                 continue
 
-            # NUEVO: si la única (o la elegida) acción es 'end' la tratamos como "sin acciones útiles"
-            # Evita ejecutar 'end' repetidamente y marca al agente como finalizado en la política por defecto.
-            # Si quieres que 'end' se ejecute en la simulación real, eso sigue ocurriendo fuera de default_policy.
-            posibles = [a for a in acciones if a[0] != "end"]
-            if not posibles:
-                # sólo hay 'end' (o todas las acciones son 'end') => no hay acciones útiles
-                S.add(i)
-                logging.debug(F"ISMCTS DEFAULT_POLICY: Robot {i} only action 'end' => added to S (no execute).")
-                continue
-
-            # 7 choose a from A(s, i) uniformly at random (ahora entre acciones útiles)
-            a = random.choice(posibles)
+            
+            # 5 choose a from A(s, i) uniformly at random (ahora entre acciones útiles)
+            a = random.choice(acciones)
             logging.debug(F"ISMCTS DEFAULT_POLICY: Robot {i} random action selected {(a[0], getattr(a[1],'id',a[1]))}.")
 
-            # 8 (_, s) ← Sim(1, a, s)
+            # 6 (_, s) ← Sim(1, a, s)
             _, copy_state = robot.execute(copy_state, a)
             # avanzar tiempo en la copia hasta el siguiente evento y actualizar disponibilidad
             self._advance_to_next_event(copy_state)
 
-        # 9 return Reward(s)
+        # 7 return Reward(s)
         try:
             return self.compute_reward(copy_state)
         except TypeError:

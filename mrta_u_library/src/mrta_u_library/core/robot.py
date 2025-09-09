@@ -53,12 +53,13 @@ class Robot(RobotInterface):
             self.next_available = None          # Y ya no tiene un tiempo next_available
             return          
 
-        # --- GESTIÓN DE FIN DE TAREA ---
+        # --- GESTIÓN NO TAREA ---
         if self.task is None:                   # Sino tiene tarea
             self.state = 'available'            # Está disponible
             self.next_available = None          # Y ya no tiene un tiempo nect_available
             return
 
+        # --- GESTIÓN DE FIN DE TAREA ---
         if hasattr(self.task, "_expected_outcome") and self.task._expected_outcome is not None:     # Ahora bien si tiene tarea y dicha tarea tiene expected_outcome
             success = self.task._expected_outcome                                                   # Decimos que el outcome es el que ya tenía
         else:           
