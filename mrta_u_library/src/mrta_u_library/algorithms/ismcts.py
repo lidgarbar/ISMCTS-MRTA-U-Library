@@ -177,8 +177,6 @@ class Simulation_ISMCTS(SimulationInterface):
                 logging.debug(f"ISMCTS TREE_POLICY: robot {i} without actions -> added to S")
                 continue
 
-            
-                
             unexplored_actions = vi.get_unexplored_actions(state, available_actions)
             logging.debug(f"ISMCTS TREE_POLICY: robot {i} unexplored_actions={[ (a[0], getattr(a[1],'id',a[1])) for a in unexplored_actions ]}")
 
