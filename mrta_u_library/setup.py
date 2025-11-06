@@ -4,7 +4,7 @@ setup(
     name="mrta_u_library",
     version="0.1.0",
     author="Lidia García",
-    author_email="lidia@example.com",
+    author_email="lidiagarciabarragan@gmail.com",
     description="A library for Multi-Robot Task Allocation with Uncertainty (MRTA+U), including IS-MCTS, Greedy, and Random algorithms.",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",

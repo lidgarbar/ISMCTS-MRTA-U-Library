@@ -15,7 +15,7 @@ class World(WorldInterface):
                  num_robots: int = 5, num_tasks: int = 10, num_stations: int = 2,
                  grid_size: tuple = (10, 10), task_completion: Union[Callable[[], bool], float] = 0.8,
                  task_costs: Union[float, Dict[int, float]] = 1.0, time_step: float = 1.0,
-                 assignment_policy: Callable = None, budget: float = 100.0, k1: float = 1, k2: float = 0) -> None:
+                 assignment_policy: Callable = None, budget: float = 100.0, k1: float = 0.5, k2: float = 0.5) -> None:
         """
         Initializes the world with robots, tasks, stations, and simulation parameters.
 
@@ -28,8 +28,8 @@ class World(WorldInterface):
         :param time_step: Time step for simulation updates.
         :param assignment_policy: Optional function defining robot-task assignment policy.
         :param budget: Maximum simulation budget (e.g., total steps).
-        :param k1: Weighting parameter for reward calculation.
-        :param k2: Secondary weighting parameter for reward calculation.
+        :param k1: Weight for the task completion ratio.
+        :param k2: Weight for the surviving robots ratio.
         """
         self.grid_size = np.array(grid_size, dtype=int)
         self.time_step = time_step

@@ -13,7 +13,6 @@ src/mrta_u_library/algorithms/__init__.py
 src/mrta_u_library/algorithms/greedy.py
 src/mrta_u_library/algorithms/ismcts.py
 src/mrta_u_library/algorithms/random.py
-src/mrta_u_library/algorithms/run_experiments.py
 src/mrta_u_library/core/__init__.py
 src/mrta_u_library/core/interfaces.py
 src/mrta_u_library/core/node.py

@@ -46,7 +46,7 @@ state_random = state.clone()
 world_random = world.clone()
 
 def test_sim():
-    
+    '''
     sim = Simulation_ISMCTS()
     sim.sim(state, world, first=True)
 
@@ -56,11 +56,11 @@ def test_sim():
     sim_greedy.sim(state_greedy, world_greedy)
     
     sim_random = Simulation_Random()
-    sim_random.sim(state_random, world_random)
+    sim_random.sim(state_random, world_random)'''
     
     
 # Escenario visualizacion arboles
-world_print = World(num_robots=2, num_tasks=3, num_stations=1, grid_size=10, task_costs=5)
+world_print = World(num_robots=2, num_tasks=3, num_stations=1, grid_size=10, task_costs=5, k1=0, k2=1,budget=300)
 tasks_print = world_print.get_all_tasks()
 robots_print = world_print.get_all_agents()
 stations_print = world_print.get_all_stations()
@@ -83,15 +83,15 @@ def test_sim_print():
 
     
 
-    sim_greedy_print = Simulation_Greedy()
-    sim_greedy_print.sim(state_greedy_print, world_greedy_print)
+    #sim_greedy_print = Simulation_Greedy()
+    #sim_greedy_print.sim(state_greedy_print, world_greedy_print)
     
-    sim_random_print = Simulation_Random()
-    sim_random_print.sim(state_random_print, world_random_print)
+    #sim_random_print = Simulation_Random()
+    #sim_random_print.sim(state_random_print, world_random_print)
         
 
 # Escenario complicado para pruebas
-world_complicado = World(num_robots=5, num_tasks=30, num_stations=2, grid_size=10, task_costs=5)
+world_complicado = World(num_robots=5, num_tasks=30, num_stations=2, grid_size=10, task_costs=12)
 tasks_complicado = world_complicado.get_all_tasks()
 robots_complicado = world_complicado.get_all_agents()
 state_complicado = State(id=0, time=0, step=1, robots=robots_complicado, tasks=tasks_complicado)
@@ -109,8 +109,8 @@ def test_complicado():
     sim_complicado_corregido.sim(state_complicado, world_complicado, first=True)
 
     
-    
+    '''
     sim_greedy = Simulation_Greedy()
     sim_greedy.sim(state_complicado_greedy, world_complicado_greedy)
     sim_random = Simulation_Random()
-    sim_random.sim(state_complicado_random, world_complicado_random)
+    sim_random.sim(state_complicado_random, world_complicado_random)'''

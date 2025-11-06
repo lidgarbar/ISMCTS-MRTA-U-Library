@@ -4,7 +4,7 @@ Version: 0.1.0
 Summary: A library for Multi-Robot Task Allocation with Uncertainty (MRTA+U), including IS-MCTS, Greedy, and Random algorithms.
 Home-page: https://github.com/lidgarbar/ISMCTS-MRTA-U-Library.git
 Author: Lidia García
-Author-email: lidia@example.com
+Author-email: lidiagarciabarragan@gmail.com
 Classifier: Programming Language :: Python :: 3.10
 Classifier: License :: OSI Approved :: MIT License
 Classifier: Operating System :: OS Independent

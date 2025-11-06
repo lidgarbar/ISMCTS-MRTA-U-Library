@@ -55,7 +55,7 @@ def extract_metrics_from_log(log_path):
         if "Final Random" in line:
             finals["Random"] = (line, idx)
 
-        if "State updated" in line:   # ✅ aquí coincide con tu log real
+        if "State updated" in line:   
             m = re.search(r"State updated\s+([A-Za-z0-9_]+)", line)
             if m:
                 algo = m.group(1)
@@ -108,122 +108,6 @@ def extract_metrics_from_log(log_path):
 
     return metrics
 
-    # función auxiliar para parsear Estado actualizado y extraer Time y Step y listas de robots/tasks alrededor
-    def parse_state_block(line_index):
-        """
-        A partir del índice de la línea 'Estado actualizado ...', intentamos extraer:
-          - time (Time: x.x)
-          - step (Step: N)
-          - total_robots (contando 'Robot <num>' dentro de la próxima line que contiene 'Robots:')
-          - total_tasks  (contando 'Task <num>' dentro de la próxima line que contiene 'Tasks:')
-        Buscamos las próximas 6 líneas hacia adelante para localizar Robots/Tasks list.
-        """
-        res = {"execution_time": None, "steps": None, "total_robots": None, "total_tasks": None}
-        # extraer Time y Step de la línea dada (si presente)
-        sline = lines[line_index]
-        m_time = re.search(r"Time:\s*([\d\.]+)", sline)
-        if m_time:
-            res["execution_time"] = float(m_time.group(1))
-        m_step = re.search(r"Step:\s*(\d+)", sline)
-        if m_step:
-            res["steps"] = int(m_step.group(1))
-
-        # buscar Robots: y Tasks: en las siguientes 6 líneas
-        for j in range(line_index + 1, min(line_index + 7, len(lines))):
-            l = lines[j]
-            if "Robots:" in l:
-                # contar ocurrencias 'Robot <num>' en la representación
-                ids = re.findall(r"Robot\s*\d+", l)
-                if ids:
-                    res["total_robots"] = len(ids)
-                else:
-                    # alternativa: conteo de comas en el listado tipo ['  Robot 0: ...', '  Robot 1: ...']
-                    try:
-                        # heurística: contar apariciones de "Robot " con mayúscula
-                        res["total_robots"] = max(1, len(re.findall(r"Robot\s+\d+", l)))
-                    except Exception:
-                        pass
-            if "Tasks:" in l:
-                ids = re.findall(r"Task\s*\d+", l)
-                if ids:
-                    res["total_tasks"] = len(ids)
-                else:
-                    # fallback: intentar contar elementos separados por comas dentro de corchetes
-                    mlist = re.search(r"Tasks:\s*(\[.*\])", l)
-                    if mlist:
-                        # contar comillas simples que denotan elementos (heurística)
-                        res["total_tasks"] = l.count("Task")
-        return res
-
-    metrics = {}
-    for algo in ["ISMCTS", "Greedy", "Random"]:
-        metrics[algo] = {
-            "surviving_robots": "",
-            "exausted_robots": "",
-            "completed_tasks": "",
-            "expired_tasks": "",
-            "execution_time": "",
-            "steps": "",
-            "total_robots": "",
-            "total_tasks": "",
-            "unassigned_tasks": ""
-        }
-        final_entry = finals.get(algo)
-        if final_entry:
-            parsed = parse_final_line(final_entry[0])
-            if parsed:
-                metrics[algo].update(parsed)
-
-            # intentar tomar estado asociado: si hay un estado justo antes del final (buscamos líneas previas)
-            # preferimos un estado encontrado antes del final index
-            fin_idx = final_entry[1]
-            # buscar hacia atrás una línea 'Estado actualizado <Algo>:' si existe
-            state_line_idx = None
-            for back in range(fin_idx - 1, max(fin_idx - 40, -1), -1):
-                l = lines[back]
-                m_stateback = re.search(r"Estado actualizado\s+([A-Za-z0-9_]+)\s*:", l)
-                if m_stateback:
-                    name = m_stateback.group(1)
-                    # comparador lax: prendre si el nombre contiene el algo (por ejemplo Random)
-                    if algo.lower() in name.lower():
-                        state_line_idx = back
-                        break
-            # si no se encontró hacia atrás, también usar el last-stored states dict
-            if state_line_idx is None and states.get(algo):
-                state_line_idx = states[algo][1]
-
-            if state_line_idx is not None:
-                parsed_state = parse_state_block(state_line_idx)
-                # actualizar si alguno de los campos no está vacío
-                for k in ["execution_time", "steps", "total_robots", "total_tasks"]:
-                    if parsed_state.get(k) is not None:
-                        metrics[algo][k] = parsed_state[k]
-
-        else:
-            # si no hay final line encontrada, intentamos rescatar estado si hay
-            if states.get(algo):
-                sidx = states[algo][1]
-                parsed_state = parse_state_block(sidx)
-                for k in ["execution_time", "steps", "total_robots", "total_tasks"]:
-                    if parsed_state.get(k) is not None:
-                        metrics[algo][k] = parsed_state[k]
-
-    # calculamos unassigned_tasks: total_tasks - (completed + expired)
-    for algo in ["ISMCTS", "Greedy", "Random"]:
-        try:
-            tt = int(metrics[algo]["total_tasks"]) if metrics[algo]["total_tasks"] not in ("", None) else None
-            comp = int(metrics[algo]["completed_tasks"]) if metrics[algo]["completed_tasks"] not in ("", None, "") else 0
-            exp = int(metrics[algo]["expired_tasks"]) if metrics[algo]["expired_tasks"] not in ("", None, "") else 0
-            if tt is not None:
-                unassigned = max(0, tt - (comp + exp))
-                metrics[algo]["unassigned_tasks"] = unassigned
-            else:
-                metrics[algo]["unassigned_tasks"] = ""
-        except Exception:
-            metrics[algo]["unassigned_tasks"] = ""
-
-    return metrics
-
 
 def clean_experiment_folder():
     """
@@ -255,6 +139,8 @@ def run_batch_experiments(num_robots, num_tasks, task_difficulty, num_experiment
             "completed_tasks", "expired_tasks", "surviving_robots", "exausted_robots",
             "simulated_time", "unassigned_tasks", "real_execution_time"
         ])
+
+    batch_rows = []  # 🔹 guardamos resultados del batch actual
 
     for i in range(num_experiments):
         experiment_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{i}"
@@ -294,19 +180,66 @@ def run_batch_experiments(num_robots, num_tasks, task_difficulty, num_experiment
 
         for algo in ["ISMCTS", "Greedy", "Random"]:
             m = all_metrics.get(algo, {})
-            df_results.loc[len(df_results)] = [
+            completed = m.get("completed_tasks", 0)
+            expired = m.get("expired_tasks", 0)
+
+            # 🔹 Recalcular unassigned correctamente
+            unassigned = num_tasks - completed - expired
+
+            row = [
                 experiment_id, algo, num_robots, num_tasks, task_difficulty,
-                m.get("completed_tasks", ""), m.get("expired_tasks", ""),
-                m.get("surviving_robots", ""), m.get("exausted_robots", ""),
+                completed, expired,
+                m.get("surviving_robots", ""),
+                m.get("exausted_robots", ""),
                 m.get("simulated_time", ""),
-                m.get("unassigned_tasks", ""),
+                unassigned,
                 real_times.get(algo, "")
             ]
+            df_results.loc[len(df_results)] = row
+            batch_rows.append(row)
 
         time.sleep(0.5)
 
-    df_results.to_excel(excel_path, index=False)
+    # Calcular medias y desviaciones del batch por algoritmo
+    batch_df = pd.DataFrame(batch_rows, columns=df_results.columns)
+    for algo in ["ISMCTS", "Greedy", "Random"]:
+        algo_df = batch_df[batch_df["algorithm"] == algo]
+        if not algo_df.empty:
+            mean_values = algo_df.mean(numeric_only=True)
+            std_values = algo_df.std(numeric_only=True)
 
+            # 🔹 Recalcular unassigned en la media
+            unassigned_mean = num_tasks - mean_values.get("completed_tasks", 0) - mean_values.get("expired_tasks", 0)
+            unassigned_std = std_values.get("unassigned_tasks", 0)
+
+            # Guardar fila con medias
+            df_results.loc[len(df_results)] = [
+                f"mean_{datetime.now().strftime('%Y%m%d_%H%M%S')}", algo,
+                num_robots, num_tasks, task_difficulty,
+                mean_values.get("completed_tasks", ""),
+                mean_values.get("expired_tasks", ""),
+                mean_values.get("surviving_robots", ""),
+                mean_values.get("exausted_robots", ""),
+                mean_values.get("simulated_time", ""),
+                unassigned_mean,
+                mean_values.get("real_execution_time", "")
+            ]
+
+            # Guardar fila con desviaciones típicas
+            df_results.loc[len(df_results)] = [
+                f"std_{datetime.now().strftime('%Y%m%d_%H%M%S')}", algo,
+                num_robots, num_tasks, task_difficulty,
+                std_values.get("completed_tasks", ""),
+                std_values.get("expired_tasks", ""),
+                std_values.get("surviving_robots", ""),
+                std_values.get("exausted_robots", ""),
+                std_values.get("simulated_time", ""),
+                unassigned_std,
+                std_values.get("real_execution_time", "")
+            ]
+
+
+    df_results.to_excel(excel_path, index=False)
 
 
 
@@ -322,10 +255,10 @@ def copy_state_if_possible(state):
 
 
 if __name__ == "__main__":
-    # ejemplo de uso: lanzar 3 experimentos con 5 robots y 30 tareas y dificultad 5,10 y 15
+    # ejemplo de uso: lanzar 3 experimentos con 5 robots y 30 tareas y dificultad 5, 10 y 15
     #run_batch_experiments(5, 30, 5, 3, True)
     #run_batch_experiments(5, 30, 10, 3)
     #run_batch_experiments(5, 30, 15, 3)
-    # 3 experimentos con 10 robots y 30 tareas y dificultad 5,10 y 15
+    # 3 experimentos con 10 robots con 40 y 50 tareas de dificultad 15
     run_batch_experiments(10, 40, 15, 3)
     run_batch_experiments(10, 50, 15, 3)
